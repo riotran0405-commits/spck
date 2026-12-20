@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ - ATK Gear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .atk-profile-stage {
+            position: relative;
+            flex: 1;
+            padding: 64px 0 80px;
+            background: var(--atk-bg);
+            isolation: isolate;
+            overflow: hidden;
+        }
+        .atk-profile-stage::before {
+            content: none;
+        }
+        .atk-profile-card {
+            background: var(--atk-surface);
+            border: 1px solid var(--atk-border);
+            border-radius: 14px;
+            padding: 36px;
+            box-shadow: 0 20px 50px rgba(20, 20, 20, 0.07);
+        }
+        .atk-avatar-ring {
+            width: 108px;
+            height: 108px;
+            padding: 4px;
+            border-radius: 50%;
+            background: var(--atk-ink);
+            display: inline-block;
+            box-shadow: none;
+        }
+        .atk-avatar-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--atk-surface);
+        }
+        .atk-stat-mini {
+            background: var(--atk-surface-2);
+            border: 1px solid var(--atk-border);
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark atk-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">ATK <span class="brand-accent">GEAR</span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">All Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mice.html">Mice</a></li>
+                    <li class="nav-item"><a class="nav-link" href="keyboards.html">Keyboards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.html">Giao Hàng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="affiliate.html">Affiliate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="profile.html">Profile</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="login.html" class="btn btn-danger atk-nav-cta rounded-pill px-3 py-1">Đăng Nhập</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button type="button" class="atk-cart-btn atk-wishlist-nav-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas" aria-label="Sản phẩm yêu thích" title="Sản phẩm yêu thích">
+                            <i class="bi bi-heart"></i>
+                            <span class="wishlist-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle" style="display:none;">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button type="button" class="atk-cart-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Giỏ hàng" title="Giỏ hàng">
+                            <i class="bi bi-cart3"></i>
+                            <span class="cart-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle" style="display:none;">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PROFILE CONTENT ===== -->
+    <main class="atk-profile-stage d-flex align-items-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8">
+                    <div class="atk-profile-card">
+                        <div class="text-center mb-4">
+                            <div class="atk-avatar-ring mb-3">
+                                <img id="profileAvatar" src="https://ui-avatars.com/api/?name=ATK+Gear&background=ff2a3c&color=fff&size=128" alt="Avatar">
+                            </div>
+                            <h3 class="fw-bold text-white mb-1" id="profileDisplayName">Nguyễn Văn A</h3>
+                            <p class="small mb-3" style="color: var(--atk-muted);" id="profileSubText">Thành viên ATK Gear</p>
+
+                            <div class="row g-2 mb-2">
+                                <div class="col-4">
+                                    <a href="cart.html" class="text-decoration-none d-block atk-stat-mini">
+                                        <div class="fw-bold text-white" id="statCartCount">0</div>
+                                        <div style="font-size: 0.72rem; color: var(--atk-muted);">Trong giỏ</div>
+                                    </a>
+                                </div>
+                                <div class="col-4">
+                                    <a href="#profileWishlistCard" class="text-decoration-none d-block atk-stat-mini">
+                                        <div class="fw-bold" style="color: var(--atk-red);" id="statWishlistCount">0</div>
+                                        <div style="font-size: 0.72rem; color: var(--atk-muted);">Yêu thích</div>
+                                    </a>
+                                </div>
+                                <div class="col-4">
+                                    <a href="orders.html" class="text-decoration-none d-block atk-stat-mini">
+                                        <div class="fw-bold" style="color: var(--atk-ink);" id="statOrderCount">0</div>
+                                        <div style="font-size: 0.72rem; color: var(--atk-muted);">Đơn hàng</div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="profileAlert" class="alert small py-2 d-none text-start" role="alert"></div>
+
+                        <form id="profileForm" class="text-start">
+                            <div class="atk-field">
+                                <label class="atk-label" for="profileNameInput">Họ và tên</label>
+                                <div class="atk-input-wrap">
+                                    <i class="bi bi-person atk-input-icon"></i>
+                                    <input type="text" id="profileNameInput" class="atk-input" value="Nguyễn Văn A" required>
+                                </div>
+                            </div>
+                            <div class="atk-field">
+                                <label class="atk-label" for="profileEmailInput">Email</label>
+                                <div class="atk-input-wrap">
+                                    <i class="bi bi-envelope atk-input-icon"></i>
+                                    <input type="email" id="profileEmailInput" class="atk-input" value="nguyenvana@gmail.com" required>
+                                </div>
+                            </div>
+                            <div class="atk-field mb-4">
+                                <label class="atk-label" for="profilePhoneInput">Số điện thoại</label>
+                                <div class="atk-input-wrap">
+                                    <i class="bi bi-telephone atk-input-icon"></i>
+                                    <input type="tel" id="profilePhoneInput" class="atk-input" value="0901 234 567">
+                                </div>
+                            </div>
+                            <button type="submit" class="atk-btn-primary w-100 py-3">
+                                <i class="bi bi-check2-circle"></i> Lưu Thay Đổi
+                            </button>
+                            <a href="orders.html" class="atk-btn-ghost w-100 py-2 mt-2">
+                                <i class="bi bi-truck text-danger"></i> Theo Dõi Trạng Thái Giao Hàng
+                            </a>
+                            <button type="button" id="profileLogoutBtn" class="atk-btn-ghost w-100 py-2 mt-2 d-none">
+                                <i class="bi bi-box-arrow-right"></i> Đăng Xuất
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="profileWishlistCard" class="atk-profile-card mt-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-heart-fill text-danger me-2"></i>Sản Phẩm Yêu Thích</h5>
+                            <span class="small" style="color: var(--atk-muted);" id="profileWishlistLabel">0 sản phẩm</span>
+                        </div>
+                        <div id="profileWishlistEmpty" class="text-center py-4 small d-none" style="color: var(--atk-muted);">
+                            Chưa có sản phẩm yêu thích nào. <a href="index.html" class="text-danger text-decoration-none fw-semibold">Khám phá ngay</a>
+                        </div>
+                        <div id="profileWishlistList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="atk-footer text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>ATK <span class="brand-accent">GEAR</span></h5>
+                    <p class="text-white-50 small">Gaming gear chính hãng cho game thủ Việt</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Danh Mục</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="mice.html" class="footer-link">Chuột Gaming</a></li>
+                        <li><a href="keyboards.html" class="footer-link">Bàn Phím Cơ</a></li>
+                        <li><a href="#" class="footer-link">Tai Nghe Gaming</a></li>
+                        <li><a href="#" class="footer-link">Phụ Kiện</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Chính Sách</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="support.html" class="footer-link">Bảo Hành</a></li>
+                        <li><a href="support.html" class="footer-link">Đổi Trả</a></li>
+                        <li><a href="support.html" class="footer-link">Giao Hàng</a></li>
+                        <li><a href="support.html" class="footer-link">Thanh Toán</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6>Kết Nối</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="atk-social-circle" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-25 mt-4">
+            <p class="text-center text-white-50 small mb-0">&copy; 2026 ATK Gear. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            function refreshProfileStats() {
+                const summary = window.ATKCart ? window.ATKCart.getSummary() : { itemCount: 0 };
+                document.getElementById('statCartCount').textContent = summary.itemCount;
+                if (window.ATKOrders) {
+                    document.getElementById('statOrderCount').textContent = ATKOrders.getOrders().length;
+                }
+                const wishlist = window.ATKWishlist ? window.ATKWishlist.getAll() : [];
+                const wlCountEl = document.getElementById('statWishlistCount');
+                if (wlCountEl) wlCountEl.textContent = wishlist.length;
+                const wlLabelEl = document.getElementById('profileWishlistLabel');
+                if (wlLabelEl) wlLabelEl.textContent = wishlist.length + ' sản phẩm';
+
+                const listEl = document.getElementById('profileWishlistList');
+                const emptyEl = document.getElementById('profileWishlistEmpty');
+                if (!listEl || !emptyEl) return;
+
+                if (wishlist.length === 0) {
+                    listEl.innerHTML = '';
+                    emptyEl.classList.remove('d-none');
+                    return;
+                }
+                emptyEl.classList.add('d-none');
+                listEl.innerHTML = wishlist.map(item => {
+                    const detailUrl = window.ATKProducts ? window.ATKProducts.getDetailUrl(item) : 'product-x1v2.html';
+                    const esc = window.ATKProducts ? window.ATKProducts.escapeHtml : (s => String(s || ''));
+                    const fmt = window.ATKProducts ? window.ATKProducts.formatPrice : (n => Number(n).toLocaleString('vi-VN') + 'đ');
+                    return `
+                        <div class="atk-cart-item">
+                            <a href="${detailUrl}" class="flex-shrink-0">
+                                <img src="${esc(item.img)}" alt="${esc(item.name)}" class="atk-cart-thumb">
+                            </a>
+                            <div class="flex-grow-1 min-w-0">
+                                <a href="${detailUrl}" class="fw-semibold small text-white text-truncate d-block text-decoration-none">${esc(item.name)}</a>
+                                <div class="fw-bold small mt-1" style="color: var(--atk-red);">${fmt(item.price)}</div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="atk-btn-primary py-1 px-2 btn-add-cart" style="font-size: 0.74rem;"
+                                        data-id="${esc(item.id)}" data-name="${esc(item.name)}" data-price="${Number(item.price) || 0}" data-img="${esc(item.img)}">
+                                    <i class="bi bi-cart-plus"></i> Thêm Giỏ
+                                </button>
+                                <button type="button" class="atk-qty-btn btn-remove-wishlist" data-id="${esc(item.id)}" title="Bỏ yêu thích" style="color: var(--atk-red);">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            refreshProfileStats();
+            document.addEventListener('atk:cart-updated', refreshProfileStats);
+            document.addEventListener('atk:wishlist-updated', refreshProfileStats);
+            if (window.ATKProducts) window.ATKProducts.ready.then(refreshProfileStats);
+
+            const user = ATKAuth.getCurrentUser();
+            const avatar = document.getElementById('profileAvatar');
+            const displayName = document.getElementById('profileDisplayName');
+            const subText = document.getElementById('profileSubText');
+            const nameInput = document.getElementById('profileNameInput');
+            const emailInput = document.getElementById('profileEmailInput');
+            const phoneInput = document.getElementById('profilePhoneInput');
+            const logoutBtn = document.getElementById('profileLogoutBtn');
+            const alertBox = document.getElementById('profileAlert');
+
+            if (user) {
+                avatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=ff2a3c&color=fff&size=128`;
+                displayName.textContent = user.name;
+                subText.textContent = 'Thành viên ATK Gear · Đã đăng nhập';
+                nameInput.value = user.name;
+                emailInput.value = user.email;
+                phoneInput.value = user.phone || '';
+                logoutBtn.classList.remove('d-none');
+                logoutBtn.addEventListener('click', () => ATKAuth.logout('login.html'));
+            } else {
+                subText.innerHTML = 'Bạn chưa đăng nhập · <a href="login.html" class="text-danger fw-semibold text-decoration-none">Đăng nhập ngay</a>';
+            }
+
+            document.getElementById('profileForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!ATKAuth.getCurrentUser()) {
+                    alertBox.className = 'alert alert-warning small py-2 text-start';
+                    alertBox.textContent = 'Vui lòng đăng nhập để lưu thông tin hồ sơ.';
+                    return;
+                }
+                const res = ATKAuth.updateProfile({
+                    name: nameInput.value,
+                    email: emailInput.value,
+                    phone: phoneInput.value
+                });
+                alertBox.className = `alert ${res.success ? 'alert-success' : 'alert-danger'} small py-2 text-start`;
+                alertBox.textContent = res.message;
+                if (res.success && res.user) {
+                    displayName.textContent = res.user.name;
+                    avatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(res.user.name)}&background=ff2a3c&color=fff&size=128`;
+                    ATKAuth.syncNavbar();
+                }
+            });
+        });
+    </script>
+    <script src="js/chatbox.js"></script>
+</body>
+</html>

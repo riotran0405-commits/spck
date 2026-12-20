@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affiliate - ATK Gear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .atk-affiliate-stage {
+            position: relative;
+            flex: 1;
+            padding: 64px 0 80px;
+            background: var(--atk-bg);
+            isolation: isolate;
+            overflow: hidden;
+        }
+        .atk-affiliate-stage::before {
+            content: none;
+        }
+        .atk-partner-shell {
+            background: var(--atk-surface);
+            border: 1px solid var(--atk-border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(20, 20, 20, 0.07);
+        }
+        .atk-partner-left {
+            background: var(--atk-surface-2);
+            padding: 44px;
+            border-right: 1px solid var(--atk-border);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .atk-partner-right {
+            padding: 44px;
+        }
+        .atk-perk-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px;
+            border-radius: 8px;
+            background: var(--atk-surface);
+            border: 1px solid var(--atk-border);
+            margin-bottom: 12px;
+        }
+        .atk-perk-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: var(--atk-surface-2);
+            color: var(--atk-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+        @media (max-width: 991.98px) {
+            .atk-partner-left {
+                border-right: none;
+                border-bottom: 1px solid var(--atk-border);
+                padding: 32px 24px;
+            }
+            .atk-partner-right {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark atk-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">ATK <span class="brand-accent">GEAR</span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">All Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mice.html">Mice</a></li>
+                    <li class="nav-item"><a class="nav-link" href="keyboards.html">Keyboards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.html">Giao Hàng</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="affiliate.html">Affiliate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="login.html" class="btn btn-danger atk-nav-cta rounded-pill px-3 py-1">Đăng Nhập</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== AFFILIATE STAGE ===== -->
+    <main class="atk-affiliate-stage d-flex align-items-center">
+        <div class="container">
+            <div class="atk-partner-shell mx-auto" style="max-width: 980px;">
+                <div class="row g-0">
+                    <!-- Left Benefits -->
+                    <div class="col-lg-6">
+                        <div class="atk-partner-left">
+                            <span class="atk-eyebrow align-self-start"><span class="atk-pulse-dot"></span> Creator Partner Program</span>
+                            <h1 class="fw-bold text-white mb-3" style="font-size: 2rem;">Kiếm Thu Nhập Cùng <span class="brand-accent">ATK Gear</span></h1>
+                            <p class="mb-4" style="color: var(--atk-muted); font-size: 0.92rem;">
+                                Dành cho Streamer, Reviewer, KOLs và cộng đồng đam mê gaming gear. Chia sẻ sản phẩm yêu thích và nhận hoa hồng minh bạch theo từng đơn hàng.
+                            </p>
+
+                            <div class="atk-perk-row">
+                                <span class="atk-perk-icon"><i class="bi bi-percent"></i></span>
+                                <div>
+                                    <div class="fw-bold text-white small">Hoa hồng lên đến 10%</div>
+                                    <div class="small" style="color: var(--atk-muted);">Tính trực tiếp trên mọi đơn hàng thành công từ link giới thiệu.</div>
+                                </div>
+                            </div>
+                            <div class="atk-perk-row">
+                                <span class="atk-perk-icon"><i class="bi bi-box-seam"></i></span>
+                                <div>
+                                    <div class="fw-bold text-white small">Trải nghiệm Gear mới sớm nhất</div>
+                                    <div class="small" style="color: var(--atk-muted);">Ưu tiên gửi mẫu chuột &amp; bàn phím flagship để review cho đối tác tích cực.</div>
+                                </div>
+                            </div>
+                            <div class="atk-perk-row mb-0">
+                                <span class="atk-perk-icon"><i class="bi bi-wallet2"></i></span>
+                                <div>
+                                    <div class="fw-bold text-white small">Thanh toán định kỳ linh hoạt</div>
+                                    <div class="small" style="color: var(--atk-muted);">Đối soát rõ ràng hàng tháng qua chuyển khoản ngân hàng.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Form -->
+                    <div class="col-lg-6">
+                        <div class="atk-partner-right">
+                            <h3 class="fw-bold text-white mb-1">Đăng Ký Affiliate</h3>
+                            <p class="small mb-4" style="color: var(--atk-muted);">Điền thông tin để đội ngũ ATK Gear liên hệ duyệt hồ sơ trong 24h.</p>
+
+                            <div id="affAlert" class="alert small py-2 d-none" role="alert"></div>
+
+                            <form id="affiliateForm" novalidate>
+                                <div class="atk-field">
+                                    <label class="atk-label" for="affName">Họ và Tên</label>
+                                    <div class="atk-input-wrap">
+                                        <i class="bi bi-person atk-input-icon"></i>
+                                        <input type="text" id="affName" class="atk-input" placeholder="Tên của bạn" required>
+                                    </div>
+                                </div>
+
+                                <div class="atk-field">
+                                    <label class="atk-label" for="affEmail">Email</label>
+                                    <div class="atk-input-wrap">
+                                        <i class="bi bi-envelope atk-input-icon"></i>
+                                        <input type="email" id="affEmail" class="atk-input" placeholder="you@example.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="atk-field mb-4">
+                                    <label class="atk-label" for="affLink">Link Facebook / YouTube / TikTok / Blog</label>
+                                    <div class="atk-input-wrap">
+                                        <i class="bi bi-link-45deg atk-input-icon"></i>
+                                        <input type="url" id="affLink" class="atk-input" placeholder="https://facebook.com/yourpage" required>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="atk-btn-primary w-100 py-3">
+                                    <span>Gửi Đăng Ký Đối Tác</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="atk-footer text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>ATK <span class="brand-accent">GEAR</span></h5>
+                    <p class="text-white-50 small">Gaming gear chính hãng cho game thủ Việt</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Danh Mục</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="mice.html" class="footer-link">Chuột Gaming</a></li>
+                        <li><a href="keyboards.html" class="footer-link">Bàn Phím Cơ</a></li>
+                        <li><a href="#" class="footer-link">Tai Nghe Gaming</a></li>
+                        <li><a href="#" class="footer-link">Phụ Kiện</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Chính Sách</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="support.html" class="footer-link">Bảo Hành</a></li>
+                        <li><a href="support.html" class="footer-link">Đổi Trả</a></li>
+                        <li><a href="support.html" class="footer-link">Giao Hàng</a></li>
+                        <li><a href="support.html" class="footer-link">Thanh Toán</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6>Kết Nối</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="atk-social-circle" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-25 mt-4">
+            <p class="text-center text-white-50 small mb-0">&copy; 2026 ATK Gear. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <div id="atkToast" class="atk-toast">
+        <i class="bi bi-check-circle-fill text-danger"></i>
+        <span id="atkToastText"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = window.ATKAuth ? ATKAuth.getCurrentUser() : null;
+            if (user) {
+                document.getElementById('affName').value = user.name || '';
+                document.getElementById('affEmail').value = user.email || '';
+            }
+        });
+
+        document.getElementById('affiliateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('affName').value.trim();
+            const email = document.getElementById('affEmail').value.trim();
+            const link = document.getElementById('affLink').value.trim();
+            const alertBox = document.getElementById('affAlert');
+
+            if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !link) {
+                alertBox.className = 'alert alert-danger small py-2';
+                alertBox.textContent = 'Vui lòng điền đầy đủ Họ tên, Email hợp lệ và Link kênh của bạn.';
+                return;
+            }
+
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem('atk_affiliates') || '[]'); } catch (e) { list = []; }
+            if (!Array.isArray(list)) list = [];
+            list.push({ name, email, link, createdAt: new Date().toISOString() });
+            localStorage.setItem('atk_affiliates', JSON.stringify(list));
+
+            alertBox.className = 'alert alert-success small py-2';
+            alertBox.textContent = 'Đăng ký Affiliate thành công! ATK Gear sẽ phản hồi qua email trong 24h.';
+            this.reset();
+
+            const toast = document.getElementById('atkToast');
+            document.getElementById('atkToastText').textContent = 'Đã gửi hồ sơ đối tác Affiliate thành công!';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        });
+    </script>
+    <script src="js/chatbox.js"></script>
+</body>
+</html>

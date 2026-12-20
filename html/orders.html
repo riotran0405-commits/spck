@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trạng Thái Giao Hàng - ATK Gear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .atk-search-bar {
+            max-width: 560px;
+            margin: 24px auto 0;
+            position: relative;
+        }
+        .atk-search-bar .atk-input {
+            height: 52px;
+            border-radius: 8px;
+            padding-left: 48px;
+            padding-right: 120px;
+            background: var(--atk-surface);
+            border: 1px solid var(--atk-border-strong);
+        }
+        .atk-search-bar .atk-search-submit {
+            position: absolute;
+            right: 6px;
+            top: 6px;
+            height: 40px;
+            border-radius: 6px;
+            padding: 0 20px;
+        }
+
+        /* Status Badges */
+        .atk-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+        .status-pending {
+            background: rgba(245, 158, 11, 0.09);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            color: #b45309;
+        }
+        .status-packing {
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.26);
+            color: #1d4ed8;
+        }
+        .status-shipping {
+            background: rgba(215, 38, 61, 0.07);
+            border: 1px solid rgba(215, 38, 61, 0.24);
+            color: #b01c30;
+        }
+        .status-delivered {
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.26);
+            color: #15803d;
+        }
+        .status-cancelled {
+            background: rgba(100, 116, 139, 0.08);
+            border: 1px solid rgba(100, 116, 139, 0.24);
+            color: #64748b;
+        }
+
+        /* Order Card */
+        .atk-order-card {
+            background: var(--atk-surface);
+            border: 1px solid var(--atk-border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 32px rgba(20, 20, 20, 0.05);
+            transition: border-color 0.25s ease;
+        }
+        .atk-order-card:hover {
+            border-color: rgba(20, 20, 20, 0.18);
+        }
+        .atk-order-head {
+            padding: 18px 24px;
+            background: var(--atk-surface-2);
+            border-bottom: 1px solid var(--atk-border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .atk-order-body {
+            padding: 24px;
+        }
+
+        /* Horizontal 4-Step Delivery Stepper */
+        .atk-stepper {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 8px 0 28px;
+        }
+        .atk-stepper-track {
+            position: absolute;
+            top: 21px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 2px;
+            background: rgba(20, 20, 20, 0.12);
+            border-radius: 999px;
+            z-index: 0;
+        }
+        .atk-stepper-fill {
+            height: 100%;
+            background: var(--atk-ink);
+            border-radius: 999px;
+            box-shadow: none;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .atk-step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .atk-step-node {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            background: #fff;
+            border: 1px solid rgba(20, 20, 20, 0.18);
+            color: var(--atk-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+        .atk-step.completed .atk-step-node {
+            background: var(--atk-ink);
+            border-color: var(--atk-ink);
+            color: #fff;
+            box-shadow: none;
+        }
+        .atk-step.current .atk-step-node {
+            background: var(--atk-ink);
+            border-color: var(--atk-ink);
+            color: #fff;
+            box-shadow: 0 0 0 5px rgba(20, 20, 20, 0.1);
+            animation: none;
+        }
+        .atk-step-label {
+            font-size: 0.74rem;
+            font-weight: 400;
+            color: var(--atk-muted);
+        }
+        .atk-step.completed .atk-step-label,
+        .atk-step.current .atk-step-label {
+            color: var(--atk-ink);
+        }
+
+        /* Timeline Log */
+        .atk-timeline {
+            position: relative;
+            padding-left: 22px;
+            border-left: 1px solid rgba(20, 20, 20, 0.12);
+            margin-left: 6px;
+        }
+        .atk-timeline-item {
+            position: relative;
+            padding-bottom: 14px;
+        }
+        .atk-timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .atk-timeline-dot {
+            position: absolute;
+            left: -29px;
+            top: 3px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d5d3cd;
+            border: 2px solid var(--atk-surface);
+        }
+        .atk-timeline-item:first-child .atk-timeline-dot {
+            background: var(--atk-ink);
+            box-shadow: none;
+        }
+
+        /* Filter Pill Bar */
+        .atk-status-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .atk-status-pill {
+            padding: 8px 16px;
+            border-radius: 5px;
+            border: 1px solid var(--atk-border-strong);
+            background: var(--atk-surface);
+            color: var(--atk-muted);
+            font-size: 0.78rem;
+            font-weight: 400;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+        }
+        .atk-status-pill:hover {
+            border-color: var(--atk-ink);
+            color: var(--atk-ink);
+        }
+        .atk-status-pill.active {
+            background: var(--atk-ink);
+            border-color: var(--atk-ink);
+            color: #fff;
+            box-shadow: none;
+        }
+        .atk-pill-count {
+            background: rgba(20, 20, 20, 0.07);
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+        }
+        .atk-status-pill.active .atk-pill-count {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        @media (max-width: 575.98px) {
+            .atk-order-head, .atk-order-body { padding: 16px; }
+            .atk-step-node { width: 36px; height: 36px; font-size: 0.9rem; }
+            .atk-stepper-track { top: 17px; }
+            .atk-step-label { font-size: 0.68rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark atk-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">ATK <span class="brand-accent">GEAR</span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">All Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mice.html">Mice</a></li>
+                    <li class="nav-item"><a class="nav-link" href="keyboards.html">Keyboards</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="orders.html">Giao Hàng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="affiliate.html">Affiliate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="login.html" class="btn btn-danger atk-nav-cta rounded-pill px-3 py-1">Đăng Nhập</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button type="button" class="atk-cart-btn atk-wishlist-nav-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas" aria-label="Sản phẩm yêu thích" title="Sản phẩm yêu thích">
+                            <i class="bi bi-heart"></i>
+                            <span class="wishlist-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle" style="display:none;">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button type="button" class="atk-cart-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Giỏ hàng" title="Giỏ hàng">
+                            <i class="bi bi-cart3"></i>
+                            <span class="cart-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle" style="display:none;">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO + SEARCH TRACKING ===== -->
+    <section class="atk-page-hero text-center">
+        <div class="container">
+            <span class="atk-eyebrow"><span class="atk-pulse-dot"></span> Realtime Order Tracking</span>
+            <h1 class="atk-hero-title">Trạng Thái <span class="brand-accent">Giao Hàng</span></h1>
+            <p class="atk-hero-sub">Theo dõi hành trình vận chuyển đơn hàng ATK Gear theo thời gian thực và cập nhật trạng thái ngay trên trình duyệt.</p>
+
+            <form class="atk-search-bar" id="orderSearchForm">
+                <div class="atk-input-wrap">
+                    <i class="bi bi-search atk-input-icon" style="left: 18px;"></i>
+                    <input type="text" id="orderSearchInput" class="atk-input" placeholder="Nhập mã đơn (VD: ATK-2026-8801), mã vận đơn hoặc tên sản phẩm...">
+                    <button type="submit" class="atk-btn-primary atk-search-submit">Tra Cứu</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== ORDERS CONTENT ===== -->
+    <section class="atk-section">
+        <div class="container" style="max-width: 1020px;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div class="atk-status-filters" id="statusFilters"></div>
+                <a href="mice.html" class="atk-btn-ghost">
+                    <i class="bi bi-plus-circle"></i> Đặt Thêm Gear
+                </a>
+            </div>
+
+            <div id="ordersList"></div>
+
+            <div id="ordersEmpty" class="atk-glass-card text-center py-5 d-none">
+                <i class="bi bi-box-seam fs-1 d-block mb-3" style="color: var(--atk-red);"></i>
+                <h5 class="fw-bold text-white mb-2">Chưa có đơn hàng nào khớp bộ lọc</h5>
+                <p class="small mb-4" style="color: var(--atk-muted);">Hãy chọn sản phẩm yêu thích và đặt hàng để theo dõi hành trình giao hàng tại đây.</p>
+                <a href="mice.html" class="atk-btn-primary px-4">Khám Phá Chuột Gaming</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="atk-footer text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>ATK <span class="brand-accent">GEAR</span></h5>
+                    <p class="text-white-50 small">Gaming gear chính hãng cho game thủ Việt</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Danh Mục</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="mice.html" class="footer-link">Chuột Gaming</a></li>
+                        <li><a href="keyboards.html" class="footer-link">Bàn Phím Cơ</a></li>
+                        <li><a href="orders.html" class="footer-link">Theo Dõi Giao Hàng</a></li>
+                        <li><a href="affiliate.html" class="footer-link">Affiliate</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Chính Sách</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="support.html" class="footer-link">Bảo Hành</a></li>
+                        <li><a href="support.html" class="footer-link">Đổi Trả</a></li>
+                        <li><a href="orders.html" class="footer-link">Giao Hàng</a></li>
+                        <li><a href="support.html" class="footer-link">Thanh Toán</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6>Kết Nối</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="atk-social-circle" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-25 mt-4">
+            <p class="text-center text-white-50 small mb-0">&copy; 2026 ATK Gear. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end atk-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+                <i class="bi bi-cart3 text-danger me-2"></i>Giỏ Hàng
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartEmpty" class="text-center py-5 my-auto" style="color: var(--atk-muted);">
+                <i class="bi bi-cart3 fs-1 d-block mb-2 opacity-50"></i>
+                Giỏ hàng của bạn đang trống
+            </div>
+            <div id="cartItems" class="flex-grow-1 overflow-auto"></div>
+            <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span style="color: var(--atk-muted);">Tổng cộng:</span>
+                    <span id="cartTotal" class="fw-bold fs-5" style="color: var(--atk-ink);">0đ</span>
+                </div>
+                <button id="cartCheckoutBtn" class="atk-btn-primary w-100 py-2">Thanh Toán Ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="atkToast" class="atk-toast">
+        <i class="bi bi-check-circle-fill text-danger"></i>
+        <span id="atkToastText"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        (function () {
+            let activeFilter = 'all';
+            let searchQuery = '';
+
+            function esc(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function toast(msg) {
+                const el = document.getElementById('atkToast');
+                document.getElementById('atkToastText').textContent = msg;
+                el.classList.add('show');
+                clearTimeout(window.__atkOrderToast);
+                window.__atkOrderToast = setTimeout(() => el.classList.remove('show'), 3200);
+            }
+
+            function renderFilters(allOrders) {
+                const wrap = document.getElementById('statusFilters');
+                const defs = [
+                    { key: 'all', label: 'Tất cả' },
+                    { key: 'pending', label: 'Chờ xác nhận' },
+                    { key: 'packing', label: 'Đang đóng gói' },
+                    { key: 'shipping', label: 'Đang giao' },
+                    { key: 'delivered', label: 'Đã giao' },
+                    { key: 'cancelled', label: 'Đã hủy' }
+                ];
+
+                wrap.innerHTML = defs.map(d => {
+                    const count = d.key === 'all'
+                        ? allOrders.length
+                        : allOrders.filter(o => o.status === d.key).length;
+                    return `
+                        <button type="button" class="atk-status-pill ${activeFilter === d.key ? 'active' : ''}" data-status="${d.key}">
+                            <span>${d.label}</span>
+                            <span class="atk-pill-count">${count}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                wrap.querySelectorAll('.atk-status-pill').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeFilter = btn.dataset.status;
+                        renderPage();
+                    });
+                });
+            }
+
+            function buildStepperHtml(status) {
+                if (status === 'cancelled') {
+                    return `
+                        <div class="p-3 rounded-3 mb-4 d-flex align-items-center gap-2" style="background:var(--atk-surface-2);border:1px solid var(--atk-border);color:var(--atk-muted);font-size:0.86rem;">
+                            <i class="bi bi-x-circle-fill text-secondary fs-5"></i>
+                            <span>Đơn hàng này đã bị hủy và dừng quá trình vận chuyển.</span>
+                        </div>
+                    `;
+                }
+
+                const flow = ATKOrders.STATUS_FLOW;
+                const activeIdx = Math.max(0, flow.indexOf(status));
+                const fillPct = (activeIdx / (flow.length - 1)) * 100;
+
+                const stepsHtml = flow.map((st, idx) => {
+                    const meta = ATKOrders.STATUS_META[st];
+                    const cls = idx < activeIdx ? 'completed' : (idx === activeIdx ? 'current' : '');
+                    return `
+                        <div class="atk-step ${cls}">
+                            <div class="atk-step-node"><i class="bi ${meta.icon}"></i></div>
+                            <div class="atk-step-label">${meta.short}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="atk-stepper">
+                        <div class="atk-stepper-track">
+                            <div class="atk-stepper-fill" style="width:${fillPct}%;"></div>
+                        </div>
+                        ${stepsHtml}
+                    </div>
+                `;
+            }
+
+            function renderPage() {
+                const allOrders = ATKOrders.getOrders();
+                renderFilters(allOrders);
+
+                const term = searchQuery.trim().toLowerCase();
+                const filtered = allOrders.filter(o => {
+                    const matchStatus = activeFilter === 'all' || o.status === activeFilter;
+                    const matchQuery = !term ||
+                        o.id.toLowerCase().includes(term) ||
+                        (o.trackingCode || '').toLowerCase().includes(term) ||
+                        (o.customerName || '').toLowerCase().includes(term) ||
+                        (o.items || []).some(it => (it.name || '').toLowerCase().includes(term));
+                    return matchStatus && matchQuery;
+                });
+
+                const listEl = document.getElementById('ordersList');
+                const emptyEl = document.getElementById('ordersEmpty');
+
+                if (filtered.length === 0) {
+                    listEl.innerHTML = '';
+                    emptyEl.classList.remove('d-none');
+                    return;
+                }
+
+                emptyEl.classList.add('d-none');
+                listEl.innerHTML = filtered.map(order => {
+                    const meta = ATKOrders.STATUS_META[order.status] || ATKOrders.STATUS_META.pending;
+                    const canAdvance = ATKOrders.STATUS_FLOW.includes(order.status) && order.status !== 'delivered';
+                    const canCancel = order.status === 'pending' || order.status === 'packing';
+
+                    const itemsHtml = (order.items || []).map(it => `
+                        <div class="d-flex align-items-center gap-3 py-2 border-bottom border-secondary border-opacity-10">
+                            <img src="${esc(it.img)}" alt="${esc(it.name)}" class="atk-cart-thumb" style="width:54px;height:54px;">
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="fw-semibold text-white small text-truncate">${esc(it.name)}</div>
+                                <div style="font-size:0.78rem;color:var(--atk-muted);">Số lượng: x${Number(it.qty)}</div>
+                            </div>
+                            <div class="fw-bold small" style="color: var(--atk-ink);">${(Number(it.price) * Number(it.qty)).toLocaleString('vi-VN')}đ</div>
+                        </div>
+                    `).join('');
+
+                    const timelineHtml = (order.timeline || []).map(ev => `
+                        <div class="atk-timeline-item">
+                            <span class="atk-timeline-dot"></span>
+                            <div class="fw-semibold text-white small">${esc(ev.title)}</div>
+                            <div style="font-size:0.76rem;color:var(--atk-muted);">
+                                ${esc(ev.location)} · ${ATKOrders.formatDateTime(ev.time)}
+                            </div>
+                        </div>
+                    `).join('');
+
+                    return `
+                        <article class="atk-order-card">
+                            <div class="atk-order-head">
+                                <div class="d-flex flex-wrap align-items-center gap-3">
+                                    <div>
+                                        <div class="fw-bold text-white" style="font-family:'Space Grotesk',sans-serif;">${esc(order.id)}</div>
+                                        <div style="font-size:0.76rem;color:var(--atk-muted);">
+                                            Vận đơn: <code class="text-white-50">${esc(order.trackingCode)}</code> · ${esc(order.carrier)}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="atk-status-badge ${meta.badgeClass}">
+                                        <i class="bi ${meta.icon}"></i> ${meta.label}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="atk-order-body">
+                                ${buildStepperHtml(order.status)}
+
+                                <div class="row g-4">
+                                    <div class="col-lg-7">
+                                        <h6 class="fw-bold text-uppercase small mb-2" style="color:var(--atk-muted);letter-spacing:0.06em;">Sản phẩm đã đặt</h6>
+                                        <div class="mb-3">${itemsHtml}</div>
+
+                                        <div class="p-3 rounded-3" style="background:var(--atk-surface-2);border:1px solid var(--atk-border);font-size:0.83rem;">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span style="color:var(--atk-muted);">Người nhận:</span>
+                                                <span class="text-white fw-semibold">${esc(order.customerName)} · ${esc(order.phone)}</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between mb-1 gap-3">
+                                                <span style="color:var(--atk-muted);flex-shrink:0;">Địa chỉ:</span>
+                                                <span class="text-white text-end">${esc(order.address)}</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span style="color:var(--atk-muted);">Thanh toán:</span>
+                                                <span class="text-white">${esc(order.paymentMethod)}</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <span style="color:var(--atk-muted);">Dự kiến giao:</span>
+                                                <span style="color: #15803d;font-weight:600;">${esc(order.estimatedDelivery)}</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between pt-2 border-top border-secondary border-opacity-25">
+                                                <span class="fw-bold text-white">Tổng thanh toán:</span>
+                                                <span class="fw-bold fs-6" style="color: var(--atk-ink);">${Number(order.total).toLocaleString('vi-VN')}đ</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-5">
+                                        <h6 class="fw-bold text-uppercase small mb-3" style="color:var(--atk-muted);letter-spacing:0.06em;">Hành trình vận chuyển</h6>
+                                        <div class="atk-timeline mb-4">${timelineHtml}</div>
+
+                                        <div class="d-flex flex-wrap gap-2">
+                                            ${canAdvance ? `
+                                                <button type="button" class="atk-btn-primary flex-grow-1 btn-advance-order" data-id="${esc(order.id)}">
+                                                    <i class="bi bi-fast-forward-fill"></i> Cập Nhật Trạng Thái
+                                                </button>
+                                            ` : ''}
+                                            ${canCancel ? `
+                                                <button type="button" class="atk-btn-ghost btn-cancel-order" data-id="${esc(order.id)}" style="color: #b01c30 !important;">
+                                                    <i class="bi bi-x-circle"></i> Hủy Đơn
+                                                </button>
+                                            ` : ''}
+                                            <button type="button" class="atk-btn-ghost btn-reorder" data-id="${esc(order.id)}">
+                                                <i class="bi bi-arrow-repeat"></i> Mua Lại
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                listEl.querySelectorAll('.btn-advance-order').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const res = ATKOrders.advanceOrderStatus(btn.dataset.id);
+                        toast(res.message);
+                        renderPage();
+                    });
+                });
+
+                listEl.querySelectorAll('.btn-cancel-order').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const res = ATKOrders.cancelOrder(btn.dataset.id);
+                        toast(res.message);
+                        renderPage();
+                    });
+                });
+
+                listEl.querySelectorAll('.btn-reorder').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const ord = ATKOrders.getOrders().find(o => o.id === btn.dataset.id);
+                        if (!ord || !ord.items) return;
+                        ord.items.forEach(it => addToCart(it.name, it.price, it.img));
+                        toast(`Đã thêm lại sản phẩm từ đơn ${ord.id} vào giỏ hàng!`);
+                    });
+                });
+            }
+
+            document.getElementById('orderSearchForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                searchQuery = document.getElementById('orderSearchInput').value;
+                renderPage();
+            });
+
+            document.getElementById('orderSearchInput').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderPage();
+            });
+
+            document.addEventListener('DOMContentLoaded', renderPage);
+        })();
+    </script>
+    <script src="js/chatbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng - ATK Gear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-cart-page="true">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark atk-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">ATK <span class="brand-accent">GEAR</span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">All Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mice.html">Mice</a></li>
+                    <li class="nav-item"><a class="nav-link" href="keyboards.html">Keyboards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.html">Giao Hàng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="affiliate.html">Affiliate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="login.html" class="btn btn-danger atk-nav-cta rounded-pill px-3 py-1">Đăng Nhập</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button type="button" class="atk-cart-btn atk-wishlist-nav-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas" aria-label="Sản phẩm yêu thích" title="Sản phẩm yêu thích">
+                            <i class="bi bi-heart"></i>
+                            <span class="wishlist-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle" style="display:none;">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button type="button" class="atk-cart-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Giỏ hàng" title="Giỏ hàng" style="background: var(--atk-ink); color: #fff; border-color: var(--atk-ink);">
+                            <i class="bi bi-cart3"></i>
+                            <span class="cart-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle" style="display:none;">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="atk-page-hero text-center">
+        <div class="container">
+            <span class="atk-eyebrow"><span class="atk-pulse-dot"></span> Shopping Cart · LocalStorage Sync</span>
+            <h1 class="atk-hero-title">Giỏ Hàng <span class="brand-accent">Của Bạn</span></h1>
+            <p class="atk-hero-sub">Kiểm tra sản phẩm đã chọn, điều chỉnh số lượng hoặc thêm nhanh gear yêu thích trước khi đặt hàng.</p>
+        </div>
+    </section>
+
+    <!-- ===== CART CONTENT ===== -->
+    <section class="atk-section">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <!-- Left: Cart Items List -->
+                <div class="col-lg-8">
+                    <div class="atk-cart-panel">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-2 border-bottom border-secondary border-opacity-25">
+                            <div>
+                                <h5 class="fw-bold mb-0">Danh Sách Sản Phẩm (<span id="cartPageCount">0</span>)</h5>
+                                <div class="small" style="color: var(--atk-muted);">Dữ liệu đồng bộ trực tiếp với localStorage</div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a href="index.html" class="atk-btn-ghost py-2 px-3">
+                                    <i class="bi bi-arrow-left"></i> Tiếp Tục Mua
+                                </a>
+                                <button type="button" id="cartPageClearBtn" class="atk-btn-ghost py-2 px-3 atk-cart-clear d-none" style="color: var(--atk-red) !important; border-color: rgba(215, 38, 61, 0.35);">
+                                    <i class="bi bi-trash3"></i> Xóa Tất Cả
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="cartPageEmpty" class="text-center py-5 d-none" style="color: var(--atk-muted);">
+                            <i class="bi bi-cart3 fs-1 d-block mb-3 opacity-50"></i>
+                            <h5 class="fw-bold mb-2">Giỏ hàng của bạn đang trống</h5>
+                            <p class="small mb-4">Hãy chọn sản phẩm yêu thích từ danh mục hoặc thêm nhanh bên dưới.</p>
+                            <div class="d-flex flex-wrap justify-content-center gap-2">
+                                <a href="mice.html" class="atk-btn-primary px-4">Xem Chuột Gaming</a>
+                                <a href="keyboards.html" class="atk-btn-ghost px-4">Xem Bàn Phím Cơ</a>
+                            </div>
+                        </div>
+
+                        <div id="cartPageList"></div>
+
+                        <!-- Quick Add Bar from localStorage["atk_products"] -->
+                        <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+                            <div class="small fw-semibold mb-2">
+                                <i class="bi bi-plus-circle text-danger me-1"></i>Thêm nhanh sản phẩm vào giỏ
+                            </div>
+                            <div class="row g-2 align-items-center">
+                                <div class="col-md-7">
+                                    <select id="quickAddProductSelect" class="form-select atk-select w-100"></select>
+                                </div>
+                                <div class="col-4 col-md-2">
+                                    <input type="number" id="quickAddQtyInput" class="atk-input text-center" style="height: 38px; padding: 0 8px;" min="1" max="99" value="1" aria-label="Số lượng thêm nhanh">
+                                </div>
+                                <div class="col-8 col-md-3">
+                                    <button type="button" id="quickAddBtn" class="atk-btn-primary w-100 py-2">
+                                        <i class="bi bi-cart-plus"></i> Thêm Vào Giỏ
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Order Summary & Checkout -->
+                <div class="col-lg-4">
+                    <div class="atk-cart-panel">
+                        <h5 class="fw-bold mb-3">Tóm Tắt Đơn Hàng</h5>
+
+                        <div id="cartFreeShipNote" class="atk-free-ship-note mb-3 d-none"></div>
+
+                        <div class="d-flex justify-content-between mb-2 small">
+                            <span style="color: var(--atk-muted);">Tạm tính (<span id="summaryItemCount">0</span> sp):</span>
+                            <strong id="summarySubtotal">0đ</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3 small">
+                            <span style="color: var(--atk-muted);">Phí vận chuyển:</span>
+                            <strong id="summaryShipping">0đ</strong>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-baseline pt-3 mb-4 border-top border-secondary border-opacity-25">
+                            <span class="fw-bold">Tổng thanh toán:</span>
+                            <span id="summaryTotal" class="fw-bold fs-4" style="color: var(--atk-red);">0đ</span>
+                        </div>
+
+                        <div id="cartPageOrderSuccess" class="d-none p-3 rounded-3 mb-3 text-center" style="background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.3);">
+                            <i class="bi bi-check-circle-fill fs-2 d-block mb-1" style="color: #15803d;"></i>
+                            <div class="fw-bold small">Đặt Hàng Thành Công!</div>
+                            <div class="small mt-1 mb-3" style="color: var(--atk-muted);">Mã đơn: <strong id="cartPageSuccessCode" class="text-white"></strong></div>
+                            <a href="orders.html" class="atk-btn-primary w-100 py-2">
+                                <i class="bi bi-truck"></i> Theo Dõi Giao Hàng
+                            </a>
+                        </div>
+
+                        <div id="cartPageCheckoutError" class="alert alert-danger small py-2 d-none" role="alert"></div>
+
+                        <form id="cartPageCheckoutForm" novalidate>
+                            <h6 class="fw-bold small text-uppercase mb-3" style="color: var(--atk-muted); letter-spacing: 0.08em;">
+                                <i class="bi bi-truck text-danger me-1"></i>Thông Tin Giao Hàng
+                            </h6>
+                            <div class="mb-2">
+                                <input type="text" id="cpName" class="atk-input" style="height: 42px; font-size: 0.86rem;" placeholder="Họ và tên người nhận" required>
+                            </div>
+                            <div class="mb-2">
+                                <input type="tel" id="cpPhone" class="atk-input" style="height: 42px; font-size: 0.86rem;" placeholder="Số điện thoại" required>
+                            </div>
+                            <div class="mb-2">
+                                <input type="text" id="cpAddress" class="atk-input" style="height: 42px; font-size: 0.86rem;" placeholder="Địa chỉ nhận hàng (Số nhà, Quận, Tỉnh/TP)" required>
+                            </div>
+                            <div class="mb-3">
+                                <select id="cpPayment" class="form-select atk-select w-100">
+                                    <option value="COD (Thanh toán khi nhận hàng)">Thanh toán khi nhận hàng (COD)</option>
+                                    <option value="Chuyển khoản QR">Chuyển khoản ngân hàng (QR)</option>
+                                </select>
+                            </div>
+                            <button type="submit" id="cpSubmitBtn" class="atk-btn-primary w-100 py-3">
+                                <i class="bi bi-check2-circle"></i> Xác Nhận Đặt Hàng
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SUGGESTED PRODUCTS FROM LOCALSTORAGE ===== -->
+    <section class="atk-section atk-section-alt">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div>
+                    <span class="atk-eyebrow"><span class="atk-pulse-dot"></span> Gợi Ý Thêm Vào Giỏ</span>
+                    <h2 class="atk-section-title d-block mb-0">Sản Phẩm Nổi Bật</h2>
+                </div>
+                <a href="index.html" class="atk-btn-ghost">Xem Tất Cả <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="row g-4" id="cartSuggestedGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="atk-footer text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>ATK <span class="brand-accent">GEAR</span></h5>
+                    <p class="text-white-50 small">Gaming gear chính hãng cho game thủ Việt</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Danh Mục</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="mice.html" class="footer-link">Chuột Gaming</a></li>
+                        <li><a href="keyboards.html" class="footer-link">Bàn Phím Cơ</a></li>
+                        <li><a href="orders.html" class="footer-link">Theo Dõi Giao Hàng</a></li>
+                        <li><a href="affiliate.html" class="footer-link">Affiliate</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Chính Sách</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="support.html" class="footer-link">Bảo Hành</a></li>
+                        <li><a href="support.html" class="footer-link">Đổi Trả</a></li>
+                        <li><a href="orders.html" class="footer-link">Giao Hàng</a></li>
+                        <li><a href="support.html" class="footer-link">Thanh Toán</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6>Kết Nối</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="atk-social-circle" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-25 mt-4">
+            <p class="text-center text-white-50 small mb-0">&copy; 2026 ATK Gear. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end atk-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+                <i class="bi bi-cart3 text-danger me-2"></i>Giỏ Hàng
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartEmpty" class="text-center py-5 my-auto" style="color: var(--atk-muted);">
+                <i class="bi bi-cart3 fs-1 d-block mb-2 opacity-50"></i>
+                Giỏ hàng của bạn đang trống
+            </div>
+            <div id="cartItems" class="flex-grow-1 overflow-auto"></div>
+            <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span style="color: var(--atk-muted);">Tổng cộng:</span>
+                    <span id="cartTotal" class="fw-bold fs-5" style="color: var(--atk-ink);">0đ</span>
+                </div>
+                <button id="cartCheckoutBtn" class="atk-btn-primary w-100 py-2">Thanh Toán Ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="atkToast" class="atk-toast">
+        <i class="bi bi-check-circle-fill text-danger"></i>
+        <span id="atkToastText"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbox.js"></script>
+    <script>
+        (function () {
+            function esc(str) {
+                return window.ATKProducts ? window.ATKProducts.escapeHtml(str) : String(str || '');
+            }
+
+            function fmt(n) {
+                return (Number(n) || 0).toLocaleString('vi-VN') + 'đ';
+            }
+
+            function renderCartPage() {
+                if (!window.ATKCart) return;
+                const summary = window.ATKCart.getSummary();
+                const listEl = document.getElementById('cartPageList');
+                const emptyEl = document.getElementById('cartPageEmpty');
+                const clearBtn = document.getElementById('cartPageClearBtn');
+                const freeShipEl = document.getElementById('cartFreeShipNote');
+                const submitBtn = document.getElementById('cpSubmitBtn');
+
+                document.getElementById('cartPageCount').textContent = String(summary.itemCount);
+                document.getElementById('summaryItemCount').textContent = String(summary.itemCount);
+                document.getElementById('summarySubtotal').textContent = fmt(summary.subtotal);
+                document.getElementById('summaryShipping').textContent = summary.subtotal === 0
+                    ? '0đ'
+                    : (summary.shippingFee === 0 ? 'Miễn phí' : fmt(summary.shippingFee));
+                document.getElementById('summaryTotal').textContent = fmt(summary.total);
+
+                if (summary.items.length === 0) {
+                    listEl.innerHTML = '';
+                    emptyEl.classList.remove('d-none');
+                    clearBtn.classList.add('d-none');
+                    freeShipEl.classList.add('d-none');
+                    if (submitBtn) submitBtn.disabled = true;
+                    return;
+                }
+
+                emptyEl.classList.add('d-none');
+                clearBtn.classList.remove('d-none');
+                freeShipEl.classList.remove('d-none');
+                if (submitBtn) submitBtn.disabled = false;
+
+                if (summary.freeShipRemaining === 0) {
+                    freeShipEl.innerHTML = '<i class="bi bi-truck text-success me-1"></i>Đơn hàng của bạn được <strong>Miễn phí giao nhanh 2H</strong>!';
+                } else {
+                    freeShipEl.innerHTML = `<i class="bi bi-info-circle text-danger me-1"></i>Mua thêm <strong>${fmt(summary.freeShipRemaining)}</strong> để được miễn phí vận chuyển.`;
+                }
+
+                listEl.innerHTML = summary.items.map((item, idx) => {
+                    const detailUrl = window.ATKProducts
+                        ? window.ATKProducts.getDetailUrl(item)
+                        : ('product-x1v2.html?id=' + encodeURIComponent(item.id || ''));
+                    const isFav = Boolean(window.ATKWishlist && window.ATKWishlist.has(item.id));
+                    const lineTotal = (Number(item.price) || 0) * (Number(item.qty) || 1);
+
+                    return `
+                        <div class="atk-cart-row" data-cart-index="${idx}" data-product-id="${esc(item.id)}">
+                            <a href="${detailUrl}">
+                                <img src="${esc(item.img)}" alt="${esc(item.name)}" class="atk-cart-row-thumb">
+                            </a>
+                            <div class="min-w-0">
+                                <a href="${detailUrl}" class="fw-bold text-decoration-none d-block text-truncate" style="color: var(--atk-ink); font-size: 0.98rem;">
+                                    ${esc(item.name)}
+                                </a>
+                                <div class="small mt-1" style="color: var(--atk-muted);">
+                                    Đơn giá: <strong style="color: var(--atk-ink);">${fmt(item.price)}</strong>
+                                </div>
+                                <div class="d-flex flex-wrap align-items-center gap-3 mt-2">
+                                    <div class="atk-qty-group">
+                                        <button type="button" class="atk-qty-btn atk-cart-qty-dec" data-index="${idx}" aria-label="Giảm số lượng">−</button>
+                                        <input type="number" class="atk-qty-input atk-cart-qty-input" data-index="${idx}" min="1" max="99" value="${Number(item.qty)}" aria-label="Số lượng">
+                                        <button type="button" class="atk-qty-btn atk-cart-qty-inc" data-index="${idx}" aria-label="Tăng số lượng">+</button>
+                                    </div>
+                                    <button type="button"
+                                            class="btn btn-link btn-sm p-0 text-decoration-none btn-toggle-wishlist${isFav ? ' active' : ''}"
+                                            data-id="${esc(item.id)}"
+                                            style="font-size: 0.78rem; color: ${isFav ? 'var(--atk-red)' : 'var(--atk-muted)'};">
+                                        <i class="bi ${isFav ? 'bi-heart-fill' : 'bi-heart'}"></i>
+                                        <span class="wishlist-btn-label">${isFav ? 'Đã Yêu Thích' : 'Yêu Thích'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="atk-cart-row-right text-end">
+                                <div class="fw-bold mb-2" style="color: var(--atk-red); font-size: 1.02rem;">${fmt(lineTotal)}</div>
+                                <button type="button" class="atk-qty-btn atk-cart-remove" data-index="${idx}" title="Xóa sản phẩm" aria-label="Xóa sản phẩm" style="color: var(--atk-red);">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                if (window.ATKWishlist) window.ATKWishlist.syncButtons();
+            }
+
+            function renderCatalogHelpers() {
+                if (!window.ATKProducts) return;
+                const all = window.ATKProducts.all();
+                const selectEl = document.getElementById('quickAddProductSelect');
+                if (selectEl) {
+                    selectEl.innerHTML = all.map(p =>
+                        `<option value="${esc(p.id)}">${esc(p.name)} — ${fmt(p.price)}</option>`
+                    ).join('');
+                }
+
+                const suggestedEl = document.getElementById('cartSuggestedGrid');
+                if (suggestedEl) {
+                    const featured = all.filter(p => p.featured).slice(0, 4);
+                    const list = featured.length >= 3 ? featured.slice(0, 3) : all.slice(0, 3);
+                    suggestedEl.innerHTML = list.map(p => `
+                        <div class="col-lg-4 col-md-6">
+                            ${window.ATKProducts.renderCard(p, { titleTag: 'h5', showAddLabel: true, openCartOnAdd: false })}
+                        </div>
+                    `).join('');
+                }
+
+                if (window.ATKWishlist) window.ATKWishlist.syncButtons();
+            }
+
+            document.getElementById('quickAddBtn').addEventListener('click', () => {
+                const selectEl = document.getElementById('quickAddProductSelect');
+                const qtyEl = document.getElementById('quickAddQtyInput');
+                const productId = selectEl ? selectEl.value : '';
+                const qty = Math.min(99, Math.max(1, parseInt(qtyEl ? qtyEl.value : '1', 10) || 1));
+                const product = window.ATKProducts ? window.ATKProducts.get(productId) : null;
+                if (!product) return;
+                window.ATKCart.addToCart({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    img: product.img,
+                    category: product.category,
+                    qty
+                }, undefined, undefined, qty, { openOffcanvas: false });
+                if (qtyEl) qtyEl.value = '1';
+            });
+
+            document.getElementById('cartPageCheckoutForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const errEl = document.getElementById('cartPageCheckoutError');
+                const okEl = document.getElementById('cartPageOrderSuccess');
+                errEl.classList.add('d-none');
+                okEl.classList.add('d-none');
+
+                const items = window.ATKCart ? window.ATKCart.getCart() : [];
+                if (items.length === 0) {
+                    errEl.textContent = 'Giỏ hàng của bạn đang trống.';
+                    errEl.classList.remove('d-none');
+                    return;
+                }
+
+                const user = window.ATKAuth ? window.ATKAuth.getCurrentUser() : null;
+                const payload = {
+                    customerName: document.getElementById('cpName').value,
+                    email: user ? user.email : '',
+                    phone: document.getElementById('cpPhone').value,
+                    address: document.getElementById('cpAddress').value,
+                    paymentMethod: document.getElementById('cpPayment').value,
+                    items
+                };
+
+                if (window.ATKOrders) {
+                    const res = window.ATKOrders.createOrder(payload);
+                    if (!res.success) {
+                        errEl.textContent = res.message;
+                        errEl.classList.remove('d-none');
+                        return;
+                    }
+                    window.ATKCart.clearCart();
+                    document.getElementById('cartPageSuccessCode').textContent = res.order.id;
+                    okEl.classList.remove('d-none');
+                    window.ATKCart.showToast(`Đặt hàng thành công! Mã đơn ${res.order.id}`);
+                }
+            });
+
+            document.addEventListener('atk:cart-updated', renderCartPage);
+            document.addEventListener('atk:wishlist-updated', renderCartPage);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const user = window.ATKAuth ? window.ATKAuth.getCurrentUser() : null;
+                if (user) {
+                    const nameEl = document.getElementById('cpName');
+                    const phoneEl = document.getElementById('cpPhone');
+                    if (nameEl && !nameEl.value) nameEl.value = user.name || '';
+                    if (phoneEl && !phoneEl.value) phoneEl.value = user.phone || '';
+                }
+                renderCartPage();
+                window.ATKProducts.ready.then(() => {
+                    renderCatalogHelpers();
+                    renderCartPage();
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - ATK Gear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* ===== MAIN SPLIT AUTH STAGE ===== */
+        .atk-auth-stage {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 64px 16px 80px;
+            background: var(--atk-bg);
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .atk-orb { display: none; }
+
+        /* ===== MAIN SPLIT SHELL ===== */
+        .atk-auth-shell {
+            width: 100%;
+            max-width: 1080px;
+            display: grid;
+            grid-template-columns: 1.06fr 1fr;
+            background: var(--atk-surface);
+            border: 1px solid var(--atk-border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(20, 20, 20, 0.10);
+            animation: shellReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes shellReveal {
+            from { opacity: 0; transform: translateY(18px) scale(0.985); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ===== LEFT SHOWCASE PANEL ===== */
+        .atk-showcase {
+            position: relative;
+            min-height: 620px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #111;
+            overflow: hidden;
+            border-right: 1px solid var(--atk-border);
+        }
+
+        .atk-showcase-slides {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .atk-showcase-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 0.9s ease, transform 6s ease-out;
+        }
+
+        .atk-showcase-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .atk-showcase::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0.12) 38%, rgba(10, 10, 10, 0.88) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .atk-showcase-top,
+        .atk-showcase-bottom {
+            position: relative;
+            z-index: 2;
+        }
+
+        .atk-live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            font-size: 0.66rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .atk-pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: none;
+            animation: atkPulse 2.4s infinite;
+        }
+
+        @keyframes atkPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50%      { transform: scale(1.4); opacity: 0.45; }
+        }
+
+        .atk-showcase-kicker {
+            font-family: var(--atk-sans);
+            font-size: 0.66rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+            transition: opacity 0.3s ease;
+        }
+
+        .atk-showcase-title {
+            font-family: var(--atk-serif);
+            font-size: 2.35rem;
+            font-weight: 400;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .atk-showcase-desc {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 22px;
+            max-width: 92%;
+        }
+
+        .atk-feature-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .atk-feature-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 0.72rem;
+            font-weight: 400;
+            color: #fff;
+        }
+
+        .atk-feature-pill i { color: #fff; }
+
+        .atk-slide-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .atk-slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .atk-slide-dot {
+            width: 22px;
+            height: 3px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.28);
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .atk-slide-dot.active {
+            width: 42px;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .atk-slide-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 400;
+        }
+
+        /* ===== RIGHT FORM PANEL ===== */
+        .atk-form-panel {
+            padding: 44px 46px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--atk-surface);
+        }
+
+        /* Segmented Tab Switcher */
+        .atk-tabs {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--atk-surface-2);
+            border: 1px solid var(--atk-border);
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 28px;
+        }
+
+        .atk-tab-indicator {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            background: var(--atk-ink);
+            border-radius: 5px;
+            box-shadow: none;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 0;
+        }
+
+        .atk-tabs.register-active .atk-tab-indicator {
+            transform: translateX(100%);
+        }
+
+        .atk-tab-btn {
+            position: relative;
+            z-index: 1;
+            background: transparent;
+            border: none;
+            color: var(--atk-muted);
+            font-size: 0.76rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 10px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: color 0.25s ease;
+        }
+
+        .atk-tab-btn.active { color: #fff; }
+
+        .atk-form-heading {
+            font-family: var(--atk-serif);
+            font-size: 2.1rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            color: var(--atk-ink);
+            margin-bottom: 4px;
+        }
+
+        .atk-form-sub {
+            color: var(--atk-muted);
+            font-size: 0.86rem;
+            margin-bottom: 26px;
+        }
+
+        /* Form Switch Animation */
+        .atk-auth-form { display: none; }
+
+        .atk-auth-form.active {
+            display: block;
+            animation: formFade 0.32s ease;
+        }
+
+        @keyframes formFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Inputs */
+        .atk-field { margin-bottom: 16px; }
+
+        .atk-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--atk-muted);
+            margin-bottom: 7px;
+        }
+
+        .atk-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .atk-input-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--atk-muted-2);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+
+        .atk-input {
+            width: 100%;
+            height: 48px;
+            background: var(--atk-surface);
+            border: 1px solid var(--atk-border-strong);
+            border-radius: 6px;
+            padding: 0 44px;
+            color: var(--atk-ink);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .atk-input::placeholder { color: var(--atk-muted-2); }
+
+        .atk-input:hover { border-color: rgba(20, 20, 20, 0.35); }
+
+        .atk-input:focus {
+            background: #fff;
+            border-color: var(--atk-ink);
+            box-shadow: 0 0 0 3px rgba(20, 20, 20, 0.07);
+        }
+
+        .atk-input-wrap:focus-within .atk-input-icon { color: var(--atk-ink); }
+
+        .atk-input.is-invalid {
+            border-color: #c62828;
+            box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.10);
+        }
+
+        .atk-eye-btn {
+            position: absolute;
+            right: 10px;
+            background: transparent;
+            border: none;
+            color: var(--atk-muted-2);
+            width: 32px;
+            height: 32px;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .atk-eye-btn:hover {
+            color: var(--atk-ink);
+            background: var(--atk-surface-2);
+        }
+
+        .atk-error-msg {
+            font-size: 0.75rem;
+            color: #c62828;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .atk-field.has-error .atk-error-msg { display: block; }
+
+        /* Options Row */
+        .atk-options-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 6px 0 22px;
+            font-size: 0.82rem;
+        }
+
+        .atk-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--atk-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .atk-check input {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 17px;
+            height: 17px;
+            border-radius: 3px;
+            background: var(--atk-surface);
+            border: 1px solid var(--atk-border-strong);
+            display: inline-grid;
+            place-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .atk-check input::after {
+            content: '';
+            width: 9px;
+            height: 5px;
+            border-left: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+            transform: rotate(-45deg) scale(0);
+            margin-bottom: 2px;
+            transition: transform 0.15s ease;
+        }
+
+        .atk-check input:checked {
+            background: var(--atk-ink);
+            border-color: var(--atk-ink);
+            box-shadow: none;
+        }
+
+        .atk-check input:checked::after { transform: rotate(-45deg) scale(1); }
+
+        .atk-link {
+            color: var(--atk-ink);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .atk-link:hover { color: var(--atk-red); }
+
+        /* Submit CTA Button */
+        .atk-submit-btn {
+            position: relative;
+            width: 100%;
+            height: 50px;
+            border: 1px solid var(--atk-ink);
+            border-radius: 6px;
+            background: var(--atk-ink);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .atk-submit-btn::before { content: none; }
+
+        .atk-submit-btn:hover {
+            background: #fff;
+            color: var(--atk-ink);
+            transform: none;
+            box-shadow: none;
+            filter: none;
+        }
+
+        .atk-submit-btn:active { transform: translateY(0); }
+
+        /* Divider */
+        .atk-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0 18px;
+            color: var(--atk-muted-2);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .atk-divider::before,
+        .atk-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--atk-border);
+        }
+
+        /* Social Buttons */
+        .atk-social-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .atk-social-btn {
+            height: 44px;
+            border-radius: 6px;
+            background: var(--atk-surface);
+            border: 1px solid var(--atk-border-strong);
+            color: var(--atk-ink);
+            font-size: 0.84rem;
+            font-weight: 400;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .atk-social-btn:hover {
+            background: var(--atk-surface-2);
+            border-color: var(--atk-ink);
+            transform: none;
+            color: var(--atk-ink);
+        }
+
+        .atk-bottom-note {
+            text-align: center;
+            font-size: 0.83rem;
+            color: var(--atk-muted);
+            margin: 0;
+        }
+
+        /* Alert Feedback Banner */
+        .atk-alert {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            margin-bottom: 18px;
+        }
+
+        .atk-alert.show {
+            display: flex;
+            animation: formFade 0.25s ease;
+        }
+
+        .atk-alert.success {
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.28);
+            color: #15803d;
+        }
+
+        .atk-alert.error {
+            background: rgba(198, 40, 40, 0.06);
+            border: 1px solid rgba(198, 40, 40, 0.25);
+            color: #b91c1c;
+        }
+
+        /* Toast */
+        .atk-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translate(-50%, 90px);
+            background: var(--atk-ink);
+            border: 1px solid var(--atk-ink);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            box-shadow: 0 16px 40px rgba(20, 20, 20, 0.22);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 9999;
+        }
+
+        .atk-toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        /* Logged-in Session Banner */
+        .atk-session-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 6px;
+            background: var(--atk-surface-2);
+            border: 1px solid var(--atk-border);
+            margin-bottom: 18px;
+            font-size: 0.8rem;
+        }
+
+        .atk-session-banner.show {
+            display: flex;
+            animation: formFade 0.25s ease;
+        }
+
+        .atk-session-user {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .atk-session-user strong {
+            color: var(--atk-ink);
+            font-size: 0.84rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .atk-session-user span {
+            color: var(--atk-muted);
+            font-size: 0.74rem;
+        }
+
+        .atk-session-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .atk-mini-btn {
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            border: 1px solid var(--atk-border-strong);
+            background: var(--atk-surface);
+            color: var(--atk-ink);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .atk-mini-btn:hover {
+            border-color: var(--atk-ink);
+            color: var(--atk-ink);
+        }
+
+        .atk-mini-btn.danger {
+            background: transparent;
+            border-color: rgba(198, 40, 40, 0.35);
+            color: #b91c1c;
+        }
+
+        .atk-mini-btn.danger:hover {
+            background: var(--atk-red);
+            border-color: var(--atk-red);
+            color: #fff;
+        }
+
+        /* Demo Account Quick Fill Chip */
+        .atk-demo-chip {
+            margin-top: 16px;
+            padding: 10px 13px;
+            border-radius: 6px;
+            background: var(--atk-surface-2);
+            border: 1px dashed var(--atk-border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.75rem;
+            color: var(--atk-muted);
+        }
+
+        .atk-demo-chip code {
+            color: var(--atk-ink);
+            background: #fff;
+            border: 1px solid var(--atk-border);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.73rem;
+        }
+
+        /* Reset Password Modal */
+        .atk-modal-content {
+            background: var(--atk-surface);
+            border: 1px solid var(--atk-border);
+            border-radius: 12px;
+            color: var(--atk-text);
+            box-shadow: 0 24px 70px rgba(20, 20, 20, 0.18);
+        }
+
+        .atk-modal-content .modal-header {
+            border-bottom: 1px solid var(--atk-border);
+        }
+
+        .atk-modal-content .btn-close { filter: none; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 991.98px) {
+            .atk-auth-shell {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+            }
+            .atk-showcase {
+                min-height: 260px;
+                padding: 26px 24px;
+                border-right: none;
+                border-bottom: 1px solid var(--atk-border);
+            }
+            .atk-showcase-title { font-size: 1.55rem; }
+            .atk-showcase-desc { display: none; }
+            .atk-form-panel { padding: 32px 26px; }
+        }
+
+        @media (max-width: 480px) {
+            .atk-auth-stage { padding: 28px 12px 48px; }
+            .atk-form-panel { padding: 26px 20px; }
+            .atk-social-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark atk-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                ATK <span class="brand-accent">GEAR</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">All Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mice.html">Mice</a></li>
+                    <li class="nav-item"><a class="nav-link" href="keyboards.html">Keyboards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.html">Giao Hàng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="affiliate.html">Affiliate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN SPLIT AUTH STAGE ===== -->
+    <main class="atk-auth-stage">
+        <div class="atk-orb atk-orb-1"></div>
+        <div class="atk-orb atk-orb-2"></div>
+
+        <div class="atk-auth-shell">
+            <!-- LEFT: ESPORTS HARDWARE SHOWCASE -->
+            <aside class="atk-showcase">
+                <div class="atk-showcase-slides" id="showcaseSlides">
+                    <div class="atk-showcase-slide active" style="background-image: url('images/banner4.png');"></div>
+                    <div class="atk-showcase-slide" style="background-image: url('images/banner3.png');"></div>
+                    <div class="atk-showcase-slide" style="background-image: url('images/banner2.png');"></div>
+                </div>
+
+                <div class="atk-showcase-top">
+                    <span class="atk-live-badge">
+                        <span class="atk-pulse-dot"></span>
+                        ATK Esports Ecosystem
+                    </span>
+                </div>
+
+                <div class="atk-showcase-bottom">
+                    <div class="atk-showcase-kicker" id="slideKicker">FLAGSHIP SERIES · F1 ULTIMATE+ V3</div>
+                    <h2 class="atk-showcase-title">Tốc Độ &amp; Độ Chính Xác Dành Cho Pro Gamer</h2>
+                    <p class="atk-showcase-desc">
+                        Đăng nhập tài khoản ATK Gear để theo dõi đơn hàng, kích hoạt bảo hành điện tử và nhận ưu đãi độc quyền cho thành viên.
+                    </p>
+
+                    <div class="atk-feature-pills">
+                        <span class="atk-feature-pill"><i class="bi bi-lightning-charge-fill"></i> 8K Hz Polling</span>
+                        <span class="atk-feature-pill"><i class="bi bi-shield-check"></i> Bảo hành 24T</span>
+                        <span class="atk-feature-pill"><i class="bi bi-gem"></i> Ưu đãi VIP</span>
+                    </div>
+
+                    <div class="atk-slide-controls">
+                        <div class="atk-slide-dots" id="showcaseDots">
+                            <button type="button" class="atk-slide-dot active" data-index="0" aria-label="Slide 1"></button>
+                            <button type="button" class="atk-slide-dot" data-index="1" aria-label="Slide 2"></button>
+                            <button type="button" class="atk-slide-dot" data-index="2" aria-label="Slide 3"></button>
+                        </div>
+                        <span class="atk-slide-label" id="slideCounter">01 / 03</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT: LOGIN / REGISTER FORM PANEL -->
+            <section class="atk-form-panel">
+                <div id="sessionBanner" class="atk-session-banner">
+                    <div class="atk-session-user">
+                        <strong id="sessionUserName">Đang đăng nhập</strong>
+                        <span id="sessionUserEmail"></span>
+                    </div>
+                    <div class="atk-session-actions">
+                        <a href="profile.html" class="atk-mini-btn">Hồ sơ</a>
+                        <button type="button" class="atk-mini-btn danger" onclick="handleLogoutHere()">Đăng xuất</button>
+                    </div>
+                </div>
+
+                <div class="atk-tabs" id="authTabs">
+                    <div class="atk-tab-indicator"></div>
+                    <button type="button" class="atk-tab-btn active" id="tabLoginBtn" onclick="switchAuthMode('login')">
+                        Đăng Nhập
+                    </button>
+                    <button type="button" class="atk-tab-btn" id="tabRegisterBtn" onclick="switchAuthMode('register')">
+                        Đăng Ký
+                    </button>
+                </div>
+
+                <div id="authAlert" class="atk-alert">
+                    <i class="bi bi-check-circle-fill" id="authAlertIcon"></i>
+                    <span id="authAlertText"></span>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm" class="atk-auth-form active" novalidate>
+                    <h1 class="atk-form-heading">Chào Mừng Trở Lại</h1>
+                    <p class="atk-form-sub">Đăng nhập vào tài khoản ATK Gear của bạn</p>
+
+                    <div class="atk-field" id="loginEmailField">
+                        <label class="atk-label" for="loginEmail">Email</label>
+                        <div class="atk-input-wrap">
+                            <i class="bi bi-envelope atk-input-icon"></i>
+                            <input type="email" id="loginEmail" class="atk-input" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                        <div class="atk-error-msg">Vui lòng nhập địa chỉ email hợp lệ.</div>
+                    </div>
+
+                    <div class="atk-field" id="loginPassField">
+                        <label class="atk-label" for="loginPassword">Mật khẩu</label>
+                        <div class="atk-input-wrap">
+                            <i class="bi bi-lock atk-input-icon"></i>
+                            <input type="password" id="loginPassword" class="atk-input" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+                            <button type="button" class="atk-eye-btn" onclick="togglePassword('loginPassword', this)" aria-label="Hiện/ẩn mật khẩu">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        <div class="atk-error-msg">Vui lòng nhập mật khẩu của bạn.</div>
+                    </div>
+
+                    <div class="atk-options-row">
+                        <label class="atk-check" for="rememberMe">
+                            <input type="checkbox" id="rememberMe" checked>
+                            <span>Ghi nhớ đăng nhập</span>
+                        </label>
+                        <a href="#" class="atk-link" onclick="handleForgotPassword(event)">Quên mật khẩu?</a>
+                    </div>
+
+                    <button type="submit" class="atk-submit-btn" id="loginSubmitBtn">
+                        <span>Đăng Nhập</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    <div class="atk-divider">hoặc đăng nhập với</div>
+
+                    <div class="atk-social-grid">
+                        <button type="button" class="atk-social-btn" onclick="handleSocialLogin('Google')">
+                            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.2 14.7 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12S6.6 21.8 12 21.8c6.9 0 9.6-4.8 9.6-7.3 0-.5-.1-.9-.1-1.3H12z"/>
+                            </svg>
+                            Google
+                        </button>
+                        <button type="button" class="atk-social-btn" onclick="handleSocialLogin('Facebook')">
+                            <i class="bi bi-facebook" style="color: #1877f2; font-size: 1.05rem;"></i>
+                            Facebook
+                        </button>
+                    </div>
+
+                    <p class="atk-bottom-note">
+                        Chưa có tài khoản?
+                        <a href="#" class="atk-link" onclick="switchAuthMode('register'); return false;">Đăng Ký ngay</a>
+                    </p>
+
+                    <div class="atk-demo-chip">
+                        <span>Tài khoản mẫu: <code>demo@atkgear.vn</code> / <code>123456</code></span>
+                        <button type="button" class="atk-mini-btn" onclick="fillDemoAccount()">Điền nhanh</button>
+                    </div>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="registerForm" class="atk-auth-form" novalidate>
+                    <h1 class="atk-form-heading">Tạo Tài Khoản Mới</h1>
+                    <p class="atk-form-sub">Tham gia cộng đồng game thủ ATK Gear ngay hôm nay</p>
+
+                    <div class="atk-field" id="regNameField">
+                        <label class="atk-label" for="regName">Họ và tên</label>
+                        <div class="atk-input-wrap">
+                            <i class="bi bi-person atk-input-icon"></i>
+                            <input type="text" id="regName" class="atk-input" placeholder="Nguyễn Văn A" autocomplete="name" required>
+                        </div>
+                        <div class="atk-error-msg">Vui lòng nhập họ và tên.</div>
+                    </div>
+
+                    <div class="atk-field" id="regEmailField">
+                        <label class="atk-label" for="regEmail">Email</label>
+                        <div class="atk-input-wrap">
+                            <i class="bi bi-envelope atk-input-icon"></i>
+                            <input type="email" id="regEmail" class="atk-input" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                        <div class="atk-error-msg">Vui lòng nhập email hợp lệ.</div>
+                    </div>
+
+                    <div class="atk-field" id="regPassField">
+                        <label class="atk-label" for="regPassword">Mật khẩu</label>
+                        <div class="atk-input-wrap">
+                            <i class="bi bi-lock atk-input-icon"></i>
+                            <input type="password" id="regPassword" class="atk-input" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" required>
+                            <button type="button" class="atk-eye-btn" onclick="togglePassword('regPassword', this)" aria-label="Hiện/ẩn mật khẩu">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        <div class="atk-error-msg">Mật khẩu cần tối thiểu 6 ký tự.</div>
+                    </div>
+
+                    <div class="atk-field" id="regConfirmField">
+                        <label class="atk-label" for="regConfirm">Xác nhận mật khẩu</label>
+                        <div class="atk-input-wrap">
+                            <i class="bi bi-shield-lock atk-input-icon"></i>
+                            <input type="password" id="regConfirm" class="atk-input" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+                            <button type="button" class="atk-eye-btn" onclick="togglePassword('regConfirm', this)" aria-label="Hiện/ẩn mật khẩu">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        <div class="atk-error-msg">Mật khẩu xác nhận không khớp.</div>
+                    </div>
+
+                    <button type="submit" class="atk-submit-btn mt-2" id="regSubmitBtn">
+                        <span>Tạo Tài Khoản</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    <p class="atk-bottom-note mt-4">
+                        Đã có tài khoản?
+                        <a href="#" class="atk-link" onclick="switchAuthMode('login'); return false;">Đăng Nhập</a>
+                    </p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="atk-footer text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>ATK <span class="text-danger">GEAR</span></h5>
+                    <p class="text-white-50 small">Gaming gear chính hãng cho game thủ Việt</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-semibold mb-3">Danh Mục</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="mice.html" class="footer-link">Chuột Gaming</a></li>
+                        <li><a href="keyboards.html" class="footer-link">Bàn Phím Cơ</a></li>
+                        <li><a href="#" class="footer-link">Tai Nghe Gaming</a></li>
+                        <li><a href="#" class="footer-link">Phụ Kiện</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-semibold mb-3">Chính Sách</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="support.html" class="footer-link">Bảo Hành</a></li>
+                        <li><a href="support.html" class="footer-link">Đổi Trả</a></li>
+                        <li><a href="support.html" class="footer-link">Giao Hàng</a></li>
+                        <li><a href="support.html" class="footer-link">Thanh Toán</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="fw-semibold mb-3">Kết Nối</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="atk-social-circle" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-25 mt-4">
+            <p class="text-center text-white-50 small mb-0">&copy; 2026 ATK Gear. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <!-- Reset Password Modal -->
+    <div class="modal fade" id="resetPassModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content atk-modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-key-fill text-danger me-2"></i>Đặt Lại Mật Khẩu
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="small text-secondary mb-3">Nhập email đã đăng ký và mật khẩu mới để cập nhật tài khoản của bạn.</p>
+                    <div id="resetAlert" class="atk-alert">
+                        <i class="bi bi-info-circle-fill" id="resetAlertIcon"></i>
+                        <span id="resetAlertText"></span>
+                    </div>
+                    <form id="resetPassForm" novalidate>
+                        <div class="atk-field">
+                            <label class="atk-label" for="resetEmail">Email đã đăng ký</label>
+                            <div class="atk-input-wrap">
+                                <i class="bi bi-envelope atk-input-icon"></i>
+                                <input type="email" id="resetEmail" class="atk-input" placeholder="you@example.com" required>
+                            </div>
+                        </div>
+                        <div class="atk-field">
+                            <label class="atk-label" for="resetNewPassword">Mật khẩu mới</label>
+                            <div class="atk-input-wrap">
+                                <i class="bi bi-lock atk-input-icon"></i>
+                                <input type="password" id="resetNewPassword" class="atk-input" placeholder="Tối thiểu 6 ký tự" required>
+                                <button type="button" class="atk-eye-btn" onclick="togglePassword('resetNewPassword', this)" aria-label="Hiện/ẩn mật khẩu">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="atk-submit-btn mt-2">
+                            <span>Cập Nhật Mật Khẩu</span>
+                            <i class="bi bi-check2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="atkToast" class="atk-toast">
+        <i class="bi bi-info-circle-fill text-danger"></i>
+        <span id="atkToastText"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // ===== SHOWCASE SLIDESHOW =====
+        const slideMeta = [
+            { kicker: 'FLAGSHIP SERIES · F1 ULTIMATE+ V3', counter: '01 / 03' },
+            { kicker: 'MAGNETIC KEYBOARD · VELOTA FUZZY 60 V2', counter: '02 / 03' },
+            { kicker: 'PRO EDITION · A9 MINI+ CHRONICLE', counter: '03 / 03' }
+        ];
+        const slides = document.querySelectorAll('.atk-showcase-slide');
+        const dots = document.querySelectorAll('.atk-slide-dot');
+        const kickerEl = document.getElementById('slideKicker');
+        const counterEl = document.getElementById('slideCounter');
+        let currentSlide = 0;
+
+        function goToSlide(idx) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = idx;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+            kickerEl.textContent = slideMeta[currentSlide].kicker;
+            counterEl.textContent = slideMeta[currentSlide].counter;
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => goToSlide(Number(dot.dataset.index)));
+        });
+
+        setInterval(() => {
+            goToSlide((currentSlide + 1) % slides.length);
+        }, 5200);
+
+        // ===== INIT FROM LOCALSTORAGE =====
+        let resetModalInstance = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const remembered = ATKAuth.getRememberedEmail();
+            if (remembered) {
+                document.getElementById('loginEmail').value = remembered;
+            }
+            renderSessionBanner();
+
+            const modalEl = document.getElementById('resetPassModal');
+            if (modalEl && window.bootstrap) {
+                resetModalInstance = new bootstrap.Modal(modalEl);
+            }
+        });
+
+        function renderSessionBanner() {
+            const banner = document.getElementById('sessionBanner');
+            const user = ATKAuth.getCurrentUser();
+            if (user) {
+                document.getElementById('sessionUserName').textContent = `Đang đăng nhập: ${user.name}`;
+                document.getElementById('sessionUserEmail').textContent = user.email;
+                banner.classList.add('show');
+            } else {
+                banner.classList.remove('show');
+            }
+        }
+
+        function handleLogoutHere() {
+            ATKAuth.logout();
+            renderSessionBanner();
+            showToast('Đã đăng xuất khỏi tài khoản.');
+        }
+
+        function fillDemoAccount() {
+            switchAuthMode('login');
+            document.getElementById('loginEmail').value = 'demo@atkgear.vn';
+            document.getElementById('loginPassword').value = '123456';
+            showToast('Đã điền tài khoản mẫu! Nhấn Đăng Nhập để thử.');
+        }
+
+        // ===== AUTH TAB SWITCHER =====
+        function switchAuthMode(mode) {
+            const tabs = document.getElementById('authTabs');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabLoginBtn = document.getElementById('tabLoginBtn');
+            const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+
+            hideAlert();
+            clearValidation();
+
+            if (mode === 'register') {
+                tabs.classList.add('register-active');
+                tabLoginBtn.classList.remove('active');
+                tabRegisterBtn.classList.add('active');
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+            } else {
+                tabs.classList.remove('register-active');
+                tabRegisterBtn.classList.remove('active');
+                tabLoginBtn.classList.add('active');
+                registerForm.classList.remove('active');
+                loginForm.classList.add('active');
+            }
+        }
+
+        // ===== PASSWORD VISIBILITY =====
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        }
+
+        // ===== ALERT & TOAST HELPERS =====
+        function showAlert(message, type = 'success') {
+            const box = document.getElementById('authAlert');
+            const icon = document.getElementById('authAlertIcon');
+            const text = document.getElementById('authAlertText');
+            box.className = `atk-alert show ${type}`;
+            icon.className = type === 'success' ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-circle-fill';
+            text.textContent = message;
+        }
+
+        function hideAlert() {
+            document.getElementById('authAlert').classList.remove('show');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('atkToast');
+            document.getElementById('atkToastText').textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        function setFieldError(fieldId, hasErr, customMsg) {
+            const field = document.getElementById(fieldId);
+            const input = field.querySelector('input');
+            const msgEl = field.querySelector('.atk-error-msg');
+            if (customMsg && msgEl) {
+                msgEl.textContent = customMsg;
+            }
+            field.classList.toggle('has-error', hasErr);
+            input.classList.toggle('is-invalid', hasErr);
+        }
+
+        function clearValidation() {
+            document.querySelectorAll('.atk-field').forEach(f => f.classList.remove('has-error'));
+            document.querySelectorAll('.atk-input').forEach(i => i.classList.remove('is-invalid'));
+        }
+
+        document.querySelectorAll('.atk-input').forEach(input => {
+            input.addEventListener('input', () => {
+                const field = input.closest('.atk-field');
+                if (field) field.classList.remove('has-error');
+                input.classList.remove('is-invalid');
+            });
+        });
+
+        // ===== LOGIN SUBMIT (LOCALSTORAGE) =====
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            hideAlert();
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            setFieldError('loginEmailField', !emailValid, 'Vui lòng nhập địa chỉ email hợp lệ.');
+            setFieldError('loginPassField', !password, 'Vui lòng nhập mật khẩu của bạn.');
+
+            if (!emailValid || !password) return;
+
+            const result = ATKAuth.login({ email, password, rememberMe });
+            if (!result.success) {
+                if (result.field === 'email') {
+                    setFieldError('loginEmailField', true, result.message);
+                } else if (result.field === 'password') {
+                    setFieldError('loginPassField', true, result.message);
+                }
+                showAlert(result.message, 'error');
+                return;
+            }
+
+            const btn = document.getElementById('loginSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span><span>Đang đăng nhập...</span>';
+
+            showAlert(`${result.message} Đang chuyển về trang chủ...`, 'success');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 700);
+        });
+
+        // ===== REGISTER SUBMIT (LOCALSTORAGE) =====
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            hideAlert();
+
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const pass = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirm').value;
+
+            const nameOk = name.length >= 2;
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            const passOk = pass.length >= 6;
+            const confirmOk = confirm === pass && confirm.length > 0;
+
+            setFieldError('regNameField', !nameOk, 'Họ và tên cần tối thiểu 2 ký tự.');
+            setFieldError('regEmailField', !emailOk, 'Vui lòng nhập email hợp lệ.');
+            setFieldError('regPassField', !passOk, 'Mật khẩu cần tối thiểu 6 ký tự.');
+            setFieldError('regConfirmField', !confirmOk, 'Mật khẩu xác nhận không khớp.');
+
+            if (!nameOk || !emailOk || !passOk || !confirmOk) return;
+
+            const result = ATKAuth.register({ name, email, password: pass });
+            if (!result.success) {
+                if (result.field === 'email') {
+                    setFieldError('regEmailField', true, result.message);
+                }
+                showAlert(result.message, 'error');
+                return;
+            }
+
+            const btn = document.getElementById('regSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span><span>Đang tạo tài khoản...</span>';
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Tạo Tài Khoản</span><i class="bi bi-arrow-right"></i>';
+                document.getElementById('registerForm').reset();
+                switchAuthMode('login');
+                document.getElementById('loginEmail').value = email;
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('loginPassword').focus();
+                showAlert(result.message, 'success');
+            }, 600);
+        });
+
+        // ===== FORGOT PASSWORD (LOCALSTORAGE RESET) =====
+        function handleForgotPassword(e) {
+            e.preventDefault();
+            const resetAlert = document.getElementById('resetAlert');
+            resetAlert.classList.remove('show');
+            document.getElementById('resetEmail').value = document.getElementById('loginEmail').value.trim();
+            document.getElementById('resetNewPassword').value = '';
+            if (resetModalInstance) resetModalInstance.show();
+        }
+
+        document.getElementById('resetPassForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('resetEmail').value.trim();
+            const newPass = document.getElementById('resetNewPassword').value;
+            const alertBox = document.getElementById('resetAlert');
+            const alertIcon = document.getElementById('resetAlertIcon');
+            const alertText = document.getElementById('resetAlertText');
+
+            const res = ATKAuth.resetPassword(email, newPass);
+            alertBox.className = `atk-alert show ${res.success ? 'success' : 'error'}`;
+            alertIcon.className = res.success ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-circle-fill';
+            alertText.textContent = res.message;
+
+            if (res.success) {
+                setTimeout(() => {
+                    if (resetModalInstance) resetModalInstance.hide();
+                    switchAuthMode('login');
+                    document.getElementById('loginEmail').value = email;
+                    showAlert(res.message, 'success');
+                }, 900);
+            }
+        });
+
+        // ===== SOCIAL LOGIN (LOCALSTORAGE SESSION) =====
+        function handleSocialLogin(provider) {
+            const res = ATKAuth.socialLogin(provider);
+            showToast(res.message);
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 750);
+        }
+    </script>
+    <script src="js/chatbox.js"></script>
+</body>
+</html>

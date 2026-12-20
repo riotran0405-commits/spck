@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hỗ Trợ - ATK Gear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark atk-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">ATK <span class="brand-accent">GEAR</span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">All Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mice.html">Mice</a></li>
+                    <li class="nav-item"><a class="nav-link" href="keyboards.html">Keyboards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.html">Giao Hàng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="affiliate.html">Affiliate</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="support.html">Support</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="login.html" class="btn btn-danger atk-nav-cta rounded-pill px-3 py-1">Đăng Nhập</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="atk-page-hero text-center">
+        <div class="container">
+            <span class="atk-eyebrow"><span class="atk-pulse-dot"></span> ATK Support Center</span>
+            <h1 class="atk-hero-title">Trung Tâm <span class="brand-accent">Hỗ Trợ</span></h1>
+            <p class="atk-hero-sub">Chúng tôi luôn sẵn sàng đồng hành cùng game thủ từ tư vấn chọn gear đến bảo hành chính hãng.</p>
+        </div>
+    </section>
+
+    <!-- ===== SUPPORT CATEGORIES ===== -->
+    <section class="atk-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="atk-section-title centered">Danh Mục Hỗ Trợ</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <a href="orders.html" class="text-decoration-none">
+                        <div class="atk-glass-card text-center h-100">
+                            <span class="atk-icon-tile"><i class="bi bi-box-seam"></i></span>
+                            <h5 class="fw-bold text-white mb-2">Đơn Hàng</h5>
+                            <p class="small mb-0" style="color: var(--atk-muted);">Tra cứu trạng thái vận đơn, hỗ trợ đổi trả nhanh</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="#faqSection" class="text-decoration-none">
+                        <div class="atk-glass-card text-center h-100">
+                            <span class="atk-icon-tile"><i class="bi bi-credit-card"></i></span>
+                            <h5 class="fw-bold text-white mb-2">Thanh Toán</h5>
+                            <p class="small mb-0" style="color: var(--atk-muted);">Chuyển khoản, COD, trả góp &amp; xuất hóa đơn VAT</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="orders.html" class="text-decoration-none">
+                        <div class="atk-glass-card text-center h-100">
+                            <span class="atk-icon-tile"><i class="bi bi-truck"></i></span>
+                            <h5 class="fw-bold text-white mb-2">Giao Hàng</h5>
+                            <p class="small mb-0" style="color: var(--atk-muted);">Giao hỏa tốc 2H nội thành, ship COD toàn quốc</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="#faqSection" class="text-decoration-none">
+                        <div class="atk-glass-card text-center h-100">
+                            <span class="atk-icon-tile"><i class="bi bi-shield-check"></i></span>
+                            <h5 class="fw-bold text-white mb-2">Bảo Hành</h5>
+                            <p class="small mb-0" style="color: var(--atk-muted);">Bảo hành chính hãng 24 tháng, 1 đổi 1 lỗi NSX</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faqSection" class="atk-section atk-section-alt">
+        <div class="container" style="max-width: 820px;">
+            <div class="text-center mb-5">
+                <span class="atk-eyebrow">FAQ</span>
+                <h2 class="atk-section-title centered d-block">Câu Hỏi Thường Gặp</h2>
+            </div>
+
+            <div class="accordion atk-accordion" id="supportFaq">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            Chính sách bảo hành sản phẩm ATK Gear như thế nào?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#supportFaq">
+                        <div class="accordion-body">
+                            Tất cả chuột gaming và bàn phím cơ chính hãng ATK Gear đều được bảo hành <strong>24 tháng</strong>, hỗ trợ 1 đổi 1 trong 30 ngày đầu nếu có lỗi kỹ thuật từ nhà sản xuất (mắt đọc, double-click, switch, kết nối).
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Thời gian giao hàng mất bao lâu?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#supportFaq">
+                        <div class="accordion-body">
+                            Nội thành TP.HCM &amp; Hà Nội hỗ trợ giao nhanh trong 2–4 giờ. Các tỉnh thành khác từ 2–3 ngày làm việc và miễn phí vận chuyển với đơn hàng từ 1.000.000đ.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Làm sao để chỉnh DPI, Rapid Trigger và 8000Hz Polling Rate?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#supportFaq">
+                        <div class="accordion-body">
+                            Bạn có thể sử dụng phần mềm <strong>ATK V HUB</strong> (hỗ trợ cả bản Web Driver lẫn App) để tùy chỉnh DPI, Polling Rate 8K, Rapid Trigger và lưu cấu hình trực tiếp vào bộ nhớ trong của thiết bị.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT CHANNELS ===== -->
+    <section class="atk-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="atk-section-title centered">Liên Hệ Trực Tiếp</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="atk-glass-card text-center h-100">
+                        <span class="atk-icon-tile"><i class="bi bi-envelope-at"></i></span>
+                        <h5 class="fw-bold text-white mb-1">Email</h5>
+                        <p class="small mb-3" style="color: var(--atk-muted);">Phản hồi trong vòng 2 giờ làm việc</p>
+                        <a href="mailto:support@atkgear.vn" class="atk-btn-ghost">support@atkgear.vn</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="atk-glass-card text-center h-100">
+                        <span class="atk-icon-tile"><i class="bi bi-telephone-outbound"></i></span>
+                        <h5 class="fw-bold text-white mb-1">Hotline</h5>
+                        <p class="small mb-3" style="color: var(--atk-muted);">Hỗ trợ 08:30 – 21:30 hằng ngày</p>
+                        <a href="tel:1900999988" class="atk-btn-ghost">1900 9999 88</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="atk-glass-card text-center h-100">
+                        <span class="atk-icon-tile"><i class="bi bi-chat-dots"></i></span>
+                        <h5 class="fw-bold text-white mb-1">Live Chat AI</h5>
+                        <p class="small mb-3" style="color: var(--atk-muted);">Tư vấn chọn chuột &amp; phím 24/7</p>
+                        <button type="button" class="atk-btn-primary" onclick="openAtkChatbox()">Mở Chat Ngay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="atk-footer text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>ATK <span class="brand-accent">GEAR</span></h5>
+                    <p class="text-white-50 small">Gaming gear chính hãng cho game thủ Việt</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Danh Mục</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="mice.html" class="footer-link">Chuột Gaming</a></li>
+                        <li><a href="keyboards.html" class="footer-link">Bàn Phím Cơ</a></li>
+                        <li><a href="#" class="footer-link">Tai Nghe Gaming</a></li>
+                        <li><a href="#" class="footer-link">Phụ Kiện</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Chính Sách</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="support.html" class="footer-link">Bảo Hành</a></li>
+                        <li><a href="support.html" class="footer-link">Đổi Trả</a></li>
+                        <li><a href="support.html" class="footer-link">Giao Hàng</a></li>
+                        <li><a href="support.html" class="footer-link">Thanh Toán</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6>Kết Nối</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="atk-social-circle" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-25 mt-4">
+            <p class="text-center text-white-50 small mb-0">&copy; 2026 ATK Gear. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        function openAtkChatbox() {
+            const toggleBtn = document.getElementById('atk-chatbox-btn');
+            if (toggleBtn) toggleBtn.click();
+        }
+    </script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbox.js"></script>
+</body>
+</html>

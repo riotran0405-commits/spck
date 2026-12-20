@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bàn Phím Cơ - ATK Gear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark atk-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">ATK <span class="brand-accent">GEAR</span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">All Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mice.html">Mice</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="keyboards.html">Keyboards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.html">Giao Hàng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="affiliate.html">Affiliate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="login.html" class="btn btn-danger atk-nav-cta rounded-pill px-3 py-1">Đăng Nhập</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button type="button" class="atk-cart-btn atk-wishlist-nav-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas" aria-label="Sản phẩm yêu thích" title="Sản phẩm yêu thích">
+                            <i class="bi bi-heart"></i>
+                            <span class="wishlist-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle" style="display:none;">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button type="button" class="atk-cart-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Giỏ hàng" title="Giỏ hàng">
+                            <i class="bi bi-cart3"></i>
+                            <span class="cart-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle" style="display:none;">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="atk-page-hero text-center">
+        <div class="container">
+            <span class="atk-eyebrow"><span class="atk-pulse-dot"></span> Mechanical &amp; Magnetic Series</span>
+            <h1 class="atk-hero-title">Bàn Phím <span class="brand-accent">Cơ</span></h1>
+            <p class="atk-hero-sub">Gõ phím đã tay · Rapid Trigger chuẩn esports · Thiết kế Aluminum &amp; Hot-swap cao cấp</p>
+        </div>
+    </section>
+
+    <!-- ===== FILTER BAR ===== -->
+    <section class="atk-filter-bar">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex gap-2 flex-wrap">
+                    <select id="filterLayout" class="form-select atk-select w-auto">
+                        <option value="all">Tất cả layout</option>
+                        <option value="65">65%</option>
+                        <option value="75">75%</option>
+                        <option value="tkl">TKL (87 phím)</option>
+                    </select>
+                    <select id="filterConn" class="form-select atk-select w-auto">
+                        <option value="all">Kết nối: Tất cả</option>
+                        <option value="wired">Có dây</option>
+                        <option value="wireless">Không dây</option>
+                        <option value="trimode">Tri-mode</option>
+                    </select>
+                    <select id="filterSwitch" class="form-select atk-select w-auto">
+                        <option value="all">Switch: Tất cả</option>
+                        <option value="magnetic">Magnetic / HE</option>
+                        <option value="mechanical">Mechanical</option>
+                    </select>
+                </div>
+                <select id="sortSelect" class="form-select atk-select w-auto">
+                    <option value="default">Sắp xếp: Mới nhất</option>
+                    <option value="asc">Giá tăng dần</option>
+                    <option value="desc">Giá giảm dần</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCT GRID ===== -->
+    <section class="atk-section">
+        <div class="container">
+            <div class="row g-4" id="catalogGrid"></div>
+
+            <div id="emptyFilterMsg" class="text-center py-5 d-none" style="color: var(--atk-muted);">
+                <i class="bi bi-search fs-1 d-block mb-2 opacity-50"></i>
+                <p class="mb-3">Không tìm thấy bàn phím nào khớp với bộ lọc hiện tại.</p>
+                <button type="button" id="resetFilterBtn" class="atk-btn-primary">Đặt Lại Bộ Lọc</button>
+            </div>
+
+            <div class="text-center mt-5 small" style="color: var(--atk-muted);">
+                Hiển thị <strong id="visibleCount" class="text-white">0</strong> / <span id="totalCount">0</span> sản phẩm bàn phím cơ chính hãng
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="atk-footer text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>ATK <span class="brand-accent">GEAR</span></h5>
+                    <p class="text-white-50 small">Gaming gear chính hãng cho game thủ Việt</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Danh Mục</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="mice.html" class="footer-link">Chuột Gaming</a></li>
+                        <li><a href="keyboards.html" class="footer-link">Bàn Phím Cơ</a></li>
+                        <li><a href="#" class="footer-link">Tai Nghe Gaming</a></li>
+                        <li><a href="#" class="footer-link">Phụ Kiện</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Chính Sách</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="support.html" class="footer-link">Bảo Hành</a></li>
+                        <li><a href="support.html" class="footer-link">Đổi Trả</a></li>
+                        <li><a href="support.html" class="footer-link">Giao Hàng</a></li>
+                        <li><a href="support.html" class="footer-link">Thanh Toán</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6>Kết Nối</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="atk-social-circle" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-25 mt-4">
+            <p class="text-center text-white-50 small mb-0">&copy; 2026 ATK Gear. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <!-- ===== CART OFFCANVAS ===== -->
+    <div class="offcanvas offcanvas-end atk-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+                <i class="bi bi-cart3 text-danger me-2"></i>Giỏ Hàng
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartEmpty" class="text-center py-5 my-auto" style="color: var(--atk-muted);">
+                <i class="bi bi-cart3 fs-1 d-block mb-2 opacity-50"></i>
+                Giỏ hàng của bạn đang trống
+            </div>
+            <div id="cartItems" class="flex-grow-1 overflow-auto"></div>
+            <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span style="color: var(--atk-muted);">Tổng cộng:</span>
+                    <span id="cartTotal" class="fw-bold fs-5" style="color: var(--atk-ink);">0đ</span>
+                </div>
+                <button id="cartCheckoutBtn" class="atk-btn-primary w-100 py-2">Thanh Toán Ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="atkToast" class="atk-toast">
+        <i class="bi bi-check-circle-fill text-danger"></i>
+        <span id="atkToastText"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbox.js"></script>
+    <script>
+        // Render danh mục bàn phím từ localStorage["atk_products"] và áp dụng bộ lọc
+        (function () {
+            const grid = document.getElementById('catalogGrid');
+            const emptyMsg = document.getElementById('emptyFilterMsg');
+            const filterLayout = document.getElementById('filterLayout');
+            const filterConn = document.getElementById('filterConn');
+            const filterSwitch = document.getElementById('filterSwitch');
+            const sortSelect = document.getElementById('sortSelect');
+            const visibleCountEl = document.getElementById('visibleCount');
+            const totalCountEl = document.getElementById('totalCount');
+
+            function renderCatalog() {
+                const keyboards = window.ATKProducts.all('keyboard');
+                if (totalCountEl) totalCountEl.textContent = String(keyboards.length);
+
+                const l = filterLayout.value;
+                const c = filterConn.value;
+                const sw = filterSwitch.value;
+                const s = sortSelect.value;
+
+                const filtered = keyboards.filter(item => {
+                    const matchLayout = l === 'all' || item.layout === l;
+                    const matchConn = c === 'all' || item.conn === c;
+                    const matchSwitch = sw === 'all' || item.switch === sw;
+                    return matchLayout && matchConn && matchSwitch;
+                });
+
+                filtered.sort((a, b) => {
+                    if (s === 'asc') return (Number(a.price) || 0) - (Number(b.price) || 0);
+                    if (s === 'desc') return (Number(b.price) || 0) - (Number(a.price) || 0);
+                    return (Number(a.order) || 999) - (Number(b.order) || 999);
+                });
+
+                grid.innerHTML = filtered.map(item => `
+                    <div class="col-lg-4 col-md-6 catalog-item"
+                         data-layout="${window.ATKProducts.escapeHtml(item.layout || '')}"
+                         data-conn="${window.ATKProducts.escapeHtml(item.conn || '')}"
+                         data-switch="${window.ATKProducts.escapeHtml(item.switch || '')}"
+                         data-price="${Number(item.price) || 0}"
+                         data-order="${Number(item.order) || 999}">
+                        ${window.ATKProducts.renderCard(item, { titleTag: 'h5', showAddLabel: true, openCartOnAdd: false })}
+                    </div>
+                `).join('');
+
+                emptyMsg.classList.toggle('d-none', filtered.length > 0);
+                if (visibleCountEl) visibleCountEl.textContent = String(filtered.length);
+                if (window.ATKWishlist) window.ATKWishlist.syncButtons();
+            }
+
+            const resetBtn = document.getElementById('resetFilterBtn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    filterLayout.value = 'all';
+                    filterConn.value = 'all';
+                    filterSwitch.value = 'all';
+                    sortSelect.value = 'default';
+                    renderCatalog();
+                });
+            }
+
+            [filterLayout, filterConn, filterSwitch, sortSelect].forEach(el => {
+                el.addEventListener('change', renderCatalog);
+            });
+
+            window.ATKProducts.ready.then(renderCatalog);
+        })();
+    </script>
+</body>
+</html>

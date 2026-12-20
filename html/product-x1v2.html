@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATK Blazing Sky X1 V2 Series - ATK Gear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .atk-pdp-stage {
+            background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eeede8 100%);
+            border-radius: 20px;
+            padding: 36px;
+            min-height: 440px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 18px 44px rgba(20, 20, 20, 0.08);
+            border: 1px solid rgba(20, 20, 20, 0.06);
+        }
+        .atk-pdp-stage img {
+            max-width: 100%;
+            max-height: 360px;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            transition: transform 0.35s ease;
+        }
+        .atk-pdp-stage:hover img {
+            transform: scale(1.05);
+        }
+        .atk-spec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .atk-spec-box {
+            background: var(--atk-surface);
+            border: 1px solid var(--atk-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .atk-spec-key {
+            font-size: 0.7rem;
+            color: var(--atk-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 3px;
+        }
+        .atk-spec-val {
+            font-weight: 600;
+            color: var(--atk-ink);
+            font-size: 0.92rem;
+        }
+        .atk-discount-pill {
+            background: rgba(215, 38, 61, 0.07);
+            border: 1px solid rgba(215, 38, 61, 0.25);
+            color: #b01c30;
+            font-size: 0.74rem;
+            font-weight: 500;
+            padding: 4px 11px;
+            border-radius: 4px;
+        }
+        @media (max-width: 575.98px) {
+            .atk-spec-grid { grid-template-columns: 1fr; }
+            .atk-pdp-stage { min-height: 300px; padding: 24px; }
+        }
+    </style>
+</head>
+<body data-product-id="x1-v2-series">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark atk-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">ATK <span class="brand-accent">GEAR</span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">All Product</a></li>
+                    <li class="nav-item"><a class="nav-link" id="navMiceLink" href="mice.html">Mice</a></li>
+                    <li class="nav-item"><a class="nav-link" id="navKeyboardsLink" href="keyboards.html">Keyboards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.html">Giao Hàng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="affiliate.html">Affiliate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="login.html" class="btn btn-danger atk-nav-cta rounded-pill px-3 py-1">Đăng Nhập</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button type="button" class="atk-cart-btn atk-wishlist-nav-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas" aria-label="Sản phẩm yêu thích" title="Sản phẩm yêu thích">
+                            <i class="bi bi-heart"></i>
+                            <span class="wishlist-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle" style="display:none;">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button type="button" class="atk-cart-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Giỏ hàng" title="Giỏ hàng">
+                            <i class="bi bi-cart3"></i>
+                            <span class="cart-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle" style="display:none;">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PRODUCT DETAIL ===== -->
+    <section class="atk-section">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb small mb-0">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none" style="color: var(--atk-muted);">Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a id="pdpBreadcrumbCat" href="mice.html" class="text-decoration-none" style="color: var(--atk-muted);">Chuột Gaming</a></li>
+                    <li id="pdpBreadcrumbName" class="breadcrumb-item active text-white" aria-current="page">ATK Blazing Sky X1 V2 Series</li>
+                </ol>
+            </nav>
+
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="atk-pdp-stage">
+                        <span id="pdpBadge" class="atk-product-badge" style="top: 18px; left: 18px;">Bán Chạy</span>
+                        <img id="pdpImg" src="images/x1-v2.jpg" alt="ATK Blazing Sky X1 V2 Series">
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <span class="atk-eyebrow"><span class="atk-pulse-dot"></span> <span id="pdpEyebrow">Chuột Gaming · Không dây</span></span>
+                    <h1 id="pdpName" class="fw-bold mb-2 text-white" style="font-size: clamp(1.8rem, 3vw, 2.5rem);">ATK Blazing Sky X1 V2 Series</h1>
+                    <p id="pdpDesc" class="mb-4" style="color: var(--atk-muted);">
+                        Siêu phẩm chuột gaming không dây trọng lượng chỉ 48g, trang bị cảm biến PAW3955 Master cao cấp cho độ chính xác tuyệt đối lên đến 50.000 DPI.
+                    </p>
+
+                    <div class="d-flex align-items-center flex-wrap gap-3 mb-4 pb-3 border-bottom border-secondary border-opacity-25">
+                        <span id="pdpPrice" class="atk-price" style="font-size: 2rem;">2.038.000đ</span>
+                        <span id="pdpOldPrice" class="atk-price-old fs-5">2.398.000đ</span>
+                        <span id="pdpDiscount" class="atk-discount-pill">-15% · Tiết kiệm 360.000đ</span>
+                    </div>
+
+                    <h6 class="fw-bold text-uppercase mb-3" style="letter-spacing: 0.08em; color: var(--atk-muted); font-size: 0.78rem;">
+                        Thông Số Kỹ Thuật Nổi Bật
+                    </h6>
+                    <div id="pdpSpecs" class="atk-spec-grid mb-4"></div>
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="small fw-semibold" style="color: var(--atk-muted);">Số lượng:</span>
+                        <div class="atk-qty-group">
+                            <button type="button" id="pdpQtyDec" class="atk-qty-btn" aria-label="Giảm số lượng">−</button>
+                            <input type="number" id="pdpQtyInput" class="atk-qty-input" min="1" max="99" value="1" aria-label="Số lượng mua">
+                            <button type="button" id="pdpQtyInc" class="atk-qty-btn" aria-label="Tăng số lượng">+</button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <button type="button" id="pdpBuyBtn" class="atk-btn-primary px-4 py-3 flex-grow-1 btn-add-cart" data-id="x1-v2-series" data-name="ATK Blazing Sky X1 V2 Series" data-price="2038000" data-img="images/x1-v2.jpg" data-qty="1">
+                            <i class="bi bi-bag-check-fill"></i> Mua Ngay · Thêm Vào Giỏ
+                        </button>
+                        <button type="button" id="pdpWishlistBtn" class="atk-btn-ghost px-4 py-3 btn-toggle-wishlist" data-id="x1-v2-series">
+                            <i class="bi bi-heart"></i> <span class="wishlist-btn-label">Yêu Thích</span>
+                        </button>
+                        <a id="pdpBackLink" href="mice.html" class="atk-btn-ghost px-3 py-3">
+                            <i class="bi bi-arrow-left"></i> Quay Lại
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RELATED PRODUCTS ===== -->
+    <section class="atk-section atk-section-alt">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div>
+                    <span class="atk-eyebrow"><span class="atk-pulse-dot"></span> Có Thể Bạn Cũng Thích</span>
+                    <h2 class="atk-section-title d-block mb-0">Sản Phẩm Liên Quan</h2>
+                </div>
+                <a id="pdpViewAllLink" href="mice.html" class="atk-btn-ghost">Xem Tất Cả <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="row g-4" id="pdpRelatedGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="atk-footer text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>ATK <span class="brand-accent">GEAR</span></h5>
+                    <p class="text-white-50 small">Gaming gear chính hãng cho game thủ Việt</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Danh Mục</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="mice.html" class="footer-link">Chuột Gaming</a></li>
+                        <li><a href="keyboards.html" class="footer-link">Bàn Phím Cơ</a></li>
+                        <li><a href="#" class="footer-link">Tai Nghe Gaming</a></li>
+                        <li><a href="#" class="footer-link">Phụ Kiện</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Chính Sách</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="support.html" class="footer-link">Bảo Hành</a></li>
+                        <li><a href="support.html" class="footer-link">Đổi Trả</a></li>
+                        <li><a href="support.html" class="footer-link">Giao Hàng</a></li>
+                        <li><a href="support.html" class="footer-link">Thanh Toán</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6>Kết Nối</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="atk-social-circle" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="atk-social-circle" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-25 mt-4">
+            <p class="text-center text-white-50 small mb-0">&copy; 2026 ATK Gear. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end atk-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+                <i class="bi bi-cart3 text-danger me-2"></i>Giỏ Hàng
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartEmpty" class="text-center py-5 my-auto" style="color: var(--atk-muted);">
+                <i class="bi bi-cart3 fs-1 d-block mb-2 opacity-50"></i>
+                Giỏ hàng của bạn đang trống
+            </div>
+            <div id="cartItems" class="flex-grow-1 overflow-auto"></div>
+            <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span style="color: var(--atk-muted);">Tổng cộng:</span>
+                    <span id="cartTotal" class="fw-bold fs-5" style="color: var(--atk-ink);">0đ</span>
+                </div>
+                <button id="cartCheckoutBtn" class="atk-btn-primary w-100 py-2">Thanh Toán Ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="atkToast" class="atk-toast">
+        <i class="bi bi-check-circle-fill text-danger"></i>
+        <span id="atkToastText"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbox.js"></script>
+    <script>
+        // Render trang chi tiết & sản phẩm liên quan từ dữ liệu localStorage["atk_products"]
+        window.ATKProducts.ready.then(function () {
+            var params = new URLSearchParams(window.location.search);
+            var id = params.get('id') || document.body.dataset.productId || 'x1-v2-series';
+            var p = window.ATKProducts.get(id) || window.ATKProducts.all()[0];
+            if (!p) return;
+
+            var fmt = window.ATKProducts.formatPrice;
+            var esc = window.ATKProducts.escapeHtml;
+            var isKeyboard = p.category === 'keyboard';
+            var catHref = isKeyboard ? 'keyboards.html' : 'mice.html';
+            var catTitle = isKeyboard ? 'Bàn Phím Cơ' : 'Chuột Gaming';
+
+            document.title = p.name + ' - ATK Gear';
+            document.getElementById('navMiceLink').classList.toggle('active', !isKeyboard);
+            document.getElementById('navKeyboardsLink').classList.toggle('active', isKeyboard);
+
+            var bcCat = document.getElementById('pdpBreadcrumbCat');
+            bcCat.href = catHref;
+            bcCat.textContent = catTitle;
+            document.getElementById('pdpBreadcrumbName').textContent = p.name;
+            document.getElementById('pdpBackLink').href = catHref;
+            document.getElementById('pdpViewAllLink').href = catHref;
+
+            var badgeEl = document.getElementById('pdpBadge');
+            if (p.badge) {
+                badgeEl.textContent = p.badge;
+                badgeEl.style.display = '';
+            } else {
+                badgeEl.style.display = 'none';
+            }
+
+            document.getElementById('pdpEyebrow').textContent = p.cat || catTitle;
+            document.getElementById('pdpName').textContent = p.name;
+            document.getElementById('pdpImg').src = p.img;
+            document.getElementById('pdpImg').alt = p.name;
+            document.getElementById('pdpDesc').textContent = p.description || p.specs || '';
+            document.getElementById('pdpPrice').textContent = fmt(p.price);
+
+            var oldEl = document.getElementById('pdpOldPrice');
+            var discountEl = document.getElementById('pdpDiscount');
+            if (p.oldPrice && Number(p.oldPrice) > Number(p.price)) {
+                oldEl.textContent = fmt(p.oldPrice);
+                oldEl.style.display = '';
+                var percent = Math.round((1 - p.price / p.oldPrice) * 100);
+                discountEl.textContent = '-' + percent + '% · Tiết kiệm ' + fmt(p.oldPrice - p.price);
+                discountEl.style.display = '';
+            } else {
+                oldEl.style.display = 'none';
+                discountEl.style.display = 'none';
+            }
+
+            var grid = document.getElementById('pdpSpecs');
+            if (p.details && Object.keys(p.details).length) {
+                grid.innerHTML = Object.keys(p.details).map(function (key) {
+                    return '<div class="atk-spec-box"><div class="atk-spec-key">' + esc(key) + '</div>' +
+                           '<div class="atk-spec-val">' + esc(p.details[key]) + '</div></div>';
+                }).join('');
+            } else {
+                grid.innerHTML = '<div class="atk-spec-box"><div class="atk-spec-key">Thông số</div><div class="atk-spec-val">' + esc(p.specs || '') + '</div></div>';
+            }
+
+            var buyBtn = document.getElementById('pdpBuyBtn');
+            var qtyInput = document.getElementById('pdpQtyInput');
+            var qtyDec = document.getElementById('pdpQtyDec');
+            var qtyInc = document.getElementById('pdpQtyInc');
+            var wlBtn = document.getElementById('pdpWishlistBtn');
+
+            function syncQty(val) {
+                var clean = Math.min(99, Math.max(1, parseInt(val, 10) || 1));
+                qtyInput.value = clean;
+                buyBtn.dataset.qty = String(clean);
+            }
+
+            if (buyBtn) {
+                buyBtn.dataset.id = p.id;
+                buyBtn.dataset.name = p.name;
+                buyBtn.dataset.price = p.price;
+                buyBtn.dataset.img = p.img;
+                syncQty(1);
+            }
+            if (qtyDec) qtyDec.addEventListener('click', function () { syncQty((parseInt(qtyInput.value, 10) || 1) - 1); });
+            if (qtyInc) qtyInc.addEventListener('click', function () { syncQty((parseInt(qtyInput.value, 10) || 1) + 1); });
+            if (qtyInput) qtyInput.addEventListener('change', function () { syncQty(this.value); });
+
+            if (wlBtn) {
+                wlBtn.dataset.id = p.id;
+                wlBtn.dataset.name = p.name;
+                wlBtn.dataset.price = p.price;
+                wlBtn.dataset.img = p.img;
+            }
+
+            var related = window.ATKProducts.all(p.category).filter(function (item) { return item.id !== p.id; }).slice(0, 3);
+            var relatedGrid = document.getElementById('pdpRelatedGrid');
+            if (relatedGrid) {
+                relatedGrid.innerHTML = related.map(function (item) {
+                    return '<div class="col-lg-4 col-md-6">' +
+                           window.ATKProducts.renderCard(item, { titleTag: 'h5', showAddLabel: true, openCartOnAdd: false }) +
+                           '</div>';
+                }).join('');
+            }
+
+            if (window.ATKWishlist) window.ATKWishlist.syncButtons();
+        });
+    </script>
+</body>
+</html>
