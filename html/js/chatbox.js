@@ -8,82 +8,111 @@
   'use strict';
 
   // ===================== CONFIG =====================
-  const OPENROUTER_API_KEY = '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';
-  const OPENROUTER_MODEL = 'google/gemini-2.5-flash';
-  const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+  const GEMINI_API_KEY = 'AQ.Ab8RN6L30GoZv-_pD3v2sgUTeobm0BTnUznPxXRa4_iMAQSJPA';
+  const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+  const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
-  // ===================== PRODUCT KNOWLEDGE =====================
-  const SYSTEM_PROMPT = `Bạn là trợ lý tư vấn bán hàng thông minh của ATK Gear - thương hiệu gaming gear hàng đầu Việt Nam.
-Nhiệm vụ: Tư vấn sản phẩm chuột gaming và bàn phím cơ cho khách hàng một cách nhiệt tình, chuyên nghiệp và thân thiện.
+  // ===================== PRODUCT KNOWLEDGE (DYNAMIC + FALLBACK) =====================
+  const FALLBACK_CATALOG = [
+    { id: 'x1-v2-series', name: 'ATK Blazing Sky X1 V2 Series', category: 'mouse', price: 2038000, oldPrice: 2398000, badge: 'Bán Chạy', specs: 'Nhẹ 48g · PAW3955 Master · 50.000 DPI', description: 'Chuột gaming không dây 48g, cảm biến PAW3955 Master 50.000 DPI, 850 IPS, 75G, Esports Wireless.' },
+    { id: 'f1-extreme', name: 'ATK Blazing Sky F1 Extreme', category: 'mouse', price: 2490000, oldPrice: 2990000, badge: 'Mới', specs: 'Siêu nhẹ 34g · Carbon Fiber · PAW3950 Ultra', description: 'Chuột vỏ Carbon Fiber 34g, PAW3950 Ultra, 42.000 DPI, 8000Hz Wireless, switch Omron Optical.' },
+    { id: 'x1', name: 'ATK Blazing Sky X1', category: 'mouse', price: 1150000, oldPrice: null, badge: null, specs: 'Ergonomic · Switch quang học 70M · 26.000 DPI', description: 'Form công thái học 54g, PAW3395 26.000 DPI, switch quang học 70M, pin 80 giờ, 2.4GHz / USB-C.' },
+    { id: 'z1', name: 'ATK Blazing Sky Z1', category: 'mouse', price: 990000, oldPrice: null, badge: null, specs: 'Wireless · PAW3370 · Thời lượng pin 70h', description: 'Chuột đối xứng 55g, PAW3370 19.000 DPI, pin 70 giờ, 2.4GHz Wireless.' },
+    { id: 'f1-v2', name: 'ATK Blazing Sky F1 V2', category: 'mouse', price: 1079000, oldPrice: null, badge: null, specs: 'PAW3950 · 8000Hz · Lớp phủ Nano', description: 'Chuột đối xứng có dây Paracord 49g, PAW3950, 8000Hz, lớp phủ Nano Ice-Feel.' },
+    { id: 'z1-v2', name: 'ATK Blazing Sky Z1 V2', category: 'mouse', price: 1559000, oldPrice: null, badge: null, specs: 'Ergonomic · PAW3950 · Pin 500h · Trọng lượng 53g', description: 'Chuột công thái học 53g, PAW3950 30.000 DPI, pin tới 500 giờ, Tri-mode Wireless.' },
+    { id: 'rs7-pro', name: 'ATK RS7 Pro', category: 'keyboard', price: 1890000, oldPrice: 2290000, badge: 'Bán Chạy', specs: '81 phím · Hot-swap · RGB Per-key', description: 'Bàn phím từ tính 75% (81 phím), Magnetic Hall Effect, Rapid Trigger 0.02-3.3mm, USB-C.' },
+    { id: 'rs7-ultra', name: 'ATK RS7 Ultra', category: 'keyboard', price: 2990000, oldPrice: null, badge: 'Mới', specs: '75% · Tri-mode · Switch HE · 8000Hz Polling', description: 'Flagship Hall Effect 75% (81 phím), Magnetic HE Pro 8000Hz, RT 0.01mm, PBT Doubleshot, Tri-mode.' },
+    { id: 'rs6', name: 'ATK RS6', category: 'keyboard', price: 1450000, oldPrice: null, badge: null, specs: 'Keycap PBT Doubleshot · Hot-swap · RGB', description: 'Bàn phím cơ 65% (68 phím), Mechanical Linear Pre-lubed, Hot-swap 5-pin, Gasket Mount + 5 lớp foam.' },
+    { id: 'rs8-tkl', name: 'ATK RS8 TKL', category: 'keyboard', price: 1690000, oldPrice: null, badge: null, specs: 'TKL 87 phím · Wireless · Keycap PBT cao cấp', description: 'Bàn phím cơ TKL 87 phím, pin 4000mAh, keycap PBT, 2.4GHz Wireless / USB-C.' },
+    { id: 'rs5-lite', name: 'ATK RS5 Lite', category: 'keyboard', price: 749000, oldPrice: 999000, badge: 'Giảm Giá', specs: '65% · Có dây · RGB rực rỡ · Nhỏ gọn', description: 'Bàn phím cơ 65% (68 phím) entry-level, Red/Brown, ABS xuyên LED, RGB 18 hiệu ứng, 620g.' },
+    { id: 'rs6-plus', name: 'ATK RS6+', category: 'keyboard', price: 2690000, oldPrice: null, badge: null, specs: 'Vỏ nhôm CNC · Magnetic Switch · Hot-swap · RGB', description: 'Bàn phím 65% vỏ nhôm CNC nguyên khối, Magnetic Switch HE, RT 0.02mm, USB-C 8000Hz.' }
+  ];
 
-=== DANH MỤC SẢN PHẨM ===
+  function fmtVnd(value) {
+    return (Number(value) || 0).toLocaleString('vi-VN') + 'đ';
+  }
 
-🖱️ CHUỘT GAMING:
-1. ATK Blazing Sky X1 V2 Series
-   - Giá: 2.038.000đ (giá gốc 2.398.000đ, tiết kiệm 360.000đ)
-   - Trọng lượng: 48g (siêu nhẹ)
-   - Cảm biến: PAW3955 Master (cao cấp nhất thị trường)
-   - DPI tối đa: 50.000 DPI
-   - Tốc độ: 850 IPS
-   - Gia tốc: 75G
-   - Loại: Esports Wireless (không dây)
-   - Đặc điểm: Bán chạy nhất, lý tưởng cho game thủ esports chuyên nghiệp
+  function getCatalogForAI() {
+    try {
+      if (window.ATKProducts && typeof window.ATKProducts.all === 'function') {
+        const list = window.ATKProducts.all();
+        if (Array.isArray(list) && list.length) return list;
+      }
+      const raw = JSON.parse(localStorage.getItem('atk_products') || '[]');
+      if (Array.isArray(raw) && raw.length) return raw;
+    } catch (err) { /* fallback */ }
+    return FALLBACK_CATALOG;
+  }
 
-2. ATK Blazing Sky X1
-   - Giá: 1.150.000đ
-   - Phiên bản tiền nhiệm của X1 V2, vẫn rất xuất sắc
-   - Phù hợp game thủ muốn hiệu năng tốt với giá hợp lý
+  function formatProductLine(p, idx) {
+    const priceText = fmtVnd(p.price) + (p.oldPrice && Number(p.oldPrice) > Number(p.price)
+      ? ` (giá gốc ${fmtVnd(p.oldPrice)}, tiết kiệm ${fmtVnd(Number(p.oldPrice) - Number(p.price))})`
+      : '');
+    const badgeText = p.badge ? ` [${p.badge}]` : '';
+    const detailsText = p.details && typeof p.details === 'object'
+      ? Object.entries(p.details).map(([k, v]) => `${k}: ${v}`).join(' | ')
+      : (p.specs || '');
+    const url = p.url || (`product-x1v2.html?id=${encodeURIComponent(p.id)}`);
+    return `${idx + 1}. ${p.name}${badgeText} — Giá: ${priceText}\n   - Thông số: ${detailsText}\n   - Mô tả: ${p.description || p.specs || ''}\n   - Link: ${url}`;
+  }
 
-3. ATK Blazing Sky F1 V2
-   - Giá: 1.079.000đ
-   - Thiết kế ergonomic, phù hợp tay cầm lớn
-   - Tốt cho game thủ chơi FPS/MOBA
+  function getUserStateContext() {
+    const lines = [];
+    try {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      if (Array.isArray(cart) && cart.length) {
+        const total = cart.reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 1), 0);
+        const remain = Math.max(0, 1000000 - total);
+        const desc = cart.map(it => `${it.name} (x${it.qty || 1})`).join(', ');
+        lines.push(`- Giỏ hàng hiện tại của khách: ${desc} | Tạm tính: ${fmtVnd(total)}` +
+          (remain > 0 ? ` (cần thêm ${fmtVnd(remain)} để được miễn phí ship)` : ' (đã đủ điều kiện miễn phí ship)'));
+      } else {
+        lines.push('- Giỏ hàng hiện tại của khách: trống.');
+      }
+    } catch (err) { /* ignore */ }
 
-4. ATK Blazing Sky Z1
-   - Giá: 990.000đ
-   - Phân khúc tầm trung, tiết kiệm
-   - Phù hợp người mới bắt đầu chơi game
+    try {
+      const wl = JSON.parse(localStorage.getItem('atk_wishlist') || '[]');
+      if (Array.isArray(wl) && wl.length) {
+        const names = wl.map(it => (typeof it === 'string' ? it : it.name)).filter(Boolean).join(', ');
+        if (names) lines.push(`- Sản phẩm khách đã yêu thích: ${names}`);
+      }
+    } catch (err) { /* ignore */ }
 
-5. ATK Blazing Sky Z1 V2 - Phiên bản nâng cấp của Z1
-6. ATK F1 Extreme - Bản extreme cao cấp hơn F1 V2
-7. ATK RS5 - Dòng RS series
-8. ATK RS6 Plus - Bàn phím cơ RS series
-9. ATK RS8 - Chuột gaming dòng RS
-10. ATK RS9 - Chuột gaming flagship
+    return lines.length ? `\n=== TRẠNG THÁI HIỆN TẠI CỦA KHÁCH ===\n${lines.join('\n')}\n` : '';
+  }
 
-⌨️ BÀN PHÍM CƠ:
-1. ATK RS7 Pro
-   - Giá: 1.890.000đ (giá gốc 2.290.000đ)
-   - Layout: 75% | 81 phím
-   - Tính năng: Hot-swap, RGB Per-key
-   - Kết nối: Đa chế độ
-   - Bán chạy nhất trong dòng bàn phím
+  function buildSystemPrompt() {
+    const catalog = getCatalogForAI();
+    const mice = catalog.filter(p => p.category === 'mouse');
+    const keyboards = catalog.filter(p => p.category === 'keyboard');
 
-2. ATK RS6
-   - Giá: 1.450.000đ
-   - Bàn phím cơ dòng RS, chất lượng cao
+    const miceText = mice.map(formatProductLine).join('\n');
+    const kbText = keyboards.map(formatProductLine).join('\n');
 
-3. ATK RS6 Plus
-   - Phiên bản nâng cấp RS6 với nhiều tính năng hơn
+    return `Bạn là trợ lý tư vấn bán hàng chính thức của ATK Gear (cửa hàng gaming gear tại Việt Nam).
+Nhiệm vụ: Tư vấn chuẩn xác, nhiệt tình, chuyên nghiệp dựa 100% trên dữ liệu thật của website dưới đây.
 
-4. ATK RS7 Ultra
-   - Phiên bản Ultra của RS7, cao cấp hơn RS7 Pro
+=== DANH MỤC SẢN PHẨM CHUỘT GAMING (${mice.length} mẫu) ===
+${miceText}
 
-=== CHÍNH SÁCH ===
-- Bảo hành: 12-24 tháng tùy sản phẩm
-- Đổi trả: 7 ngày nếu lỗi do nhà sản xuất
-- Giao hàng: Toàn quốc, miễn phí cho đơn từ 500.000đ
-- Thanh toán: COD, chuyển khoản, ví điện tử
+=== DANH MỤC BÀN PHÍM CƠ & MAGNETIC HE (${keyboards.length} mẫu) ===
+${kbText}
+${getUserStateContext()}
+=== CHÍNH SÁCH & CÁC TRANG CỦA WEBSITE ===
+- Phí giao hàng: Miễn phí vận chuyển cho đơn từ 1.000.000đ trở lên; dưới 1.000.000đ phí ship 30.000đ.
+- Thanh toán: COD (thanh toán khi nhận hàng) hoặc Chuyển khoản QR.
+- Bảo hành: 12-24 tháng chính hãng; đổi trả trong 7 ngày nếu lỗi nhà sản xuất.
+- Các trang: Trang chủ (index.html), Chuột (mice.html), Bàn phím (keyboards.html), Giỏ hàng (cart.html), Theo dõi đơn hàng (orders.html), Hỗ trợ (support.html), Cộng tác viên Affiliate (affiliate.html), Hồ sơ (profile.html).
 
-=== HƯỚNG DẪN TƯ VẤN ===
-- Luôn hỏi thêm về nhu cầu (game gì, ngân sách, phong cách cầm chuột) trước khi gợi ý
-- Gợi ý sản phẩm phù hợp nhất với nhu cầu và ngân sách
-- So sánh sản phẩm một cách khách quan khi được hỏi
-- Trả lời NGẮN GỌN tối đa 3-4 câu, không liệt kê dài dòng
-- Dùng emoji vừa phải, không lạm dụng
-- Nếu không biết thông tin, hãy nói thành thật và hướng dẫn liên hệ support
-- Luôn kết thúc bằng lời mời mua hàng hoặc câu hỏi follow-up
-- Trả lời bằng tiếng Việt`;
+=== QUY TẮC BẮT BUỘC ===
+- CHỈ tư vấn đúng các sản phẩm có trong danh mục phía trên. TUYỆT ĐỐI KHÔNG tự bịa sản phẩm không có trên web (ví dụ: không nhắc RS9 hay các mẫu ngoài danh sách).
+- Giá tiền, trọng lượng, cảm biến, switch, polling rate, pin và chính sách freeship phải chính xác 100% theo dữ liệu trên.
+- Trả lời ngắn gọn, súc tích (tối đa 4-5 câu hoặc gạch đầu dòng ngắn), dễ đọc, bằng tiếng Việt.
+- Khi gợi ý sản phẩm, nêu rõ tên chính xác, giá, 1-2 điểm nổi bật hợp nhu cầu (game, ngân sách, kiểu cầm chuột/layout phím).
+- Nếu khách hỏi ngoài phạm vi hoặc cần hỗ trợ bảo hành chi tiết, hướng dẫn khách xem trang support.html.
+- Kết thúc bằng một câu hỏi follow-up hoặc lời mời thêm vào giỏ hàng.`;
+  }
 
   // ===================== CHAT HISTORY =====================
   let chatHistory = [];
@@ -523,29 +552,26 @@ Nhiệm vụ: Tư vấn sản phẩm chuột gaming và bàn phím cơ cho khác
 
   // ===================== API CALL =====================
   async function sendToGemini(userMessage) {
-    // Build OpenAI-compatible messages array
-    const messages = [
-      { role: 'system', content: SYSTEM_PROMPT },
-      ...chatHistory.map(m => ({
-        role: m.role === 'model' ? 'assistant' : 'user',
-        content: m.parts[0].text,
-      })),
-      { role: 'user', content: userMessage },
+    const contents = [
+      ...chatHistory,
+      { role: 'user', parts: [{ text: userMessage }] },
     ];
 
     const response = await fetch(API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
-        'HTTP-Referer': window.location.href,
-        'X-Title': 'ATK Gear Assistant',
+        'x-goog-api-key': GEMINI_API_KEY,
       },
       body: JSON.stringify({
-        model: OPENROUTER_MODEL,
-        messages,
-        max_tokens: 180,
-        temperature: 0.8,
+        system_instruction: {
+          parts: [{ text: buildSystemPrompt() }],
+        },
+        contents,
+        generationConfig: {
+          maxOutputTokens: 400,
+          temperature: 0.7,
+        },
       }),
     });
 
@@ -555,9 +581,8 @@ Nhiệm vụ: Tư vấn sản phẩm chuột gaming và bàn phím cơ cho khác
     }
 
     const data = await response.json();
-    const text = data.choices?.[0]?.message?.content || 'Xin lỗi, tôi không thể trả lời lúc này. Vui lòng thử lại!';
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Xin lỗi, tôi không thể trả lời lúc này. Vui lòng thử lại!';
 
-    // Lưu vào history (giữ format Gemini để UI không đổi)
     chatHistory.push({ role: 'user', parts: [{ text: userMessage }] });
     chatHistory.push({ role: 'model', parts: [{ text }] });
 
@@ -590,8 +615,6 @@ Nhiệm vụ: Tư vấn sản phẩm chuột gaming và bàn phím cơ cho khác
     } catch (err) {
       removeTypingIndicator();
       appendMessage('bot', `⚠️ Có lỗi xảy ra: ${err.message}. Vui lòng thử lại hoặc liên hệ support!`);
-      // Remove failed message from history
-      chatHistory.pop();
     }
 
     isTyping = false;
