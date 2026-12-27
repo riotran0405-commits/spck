@@ -137,7 +137,7 @@ ${getUserStateContext()}
         display: flex;
         align-items: center;
         justify-content: center;
-        z-index: 9998;
+        z-index: 1030;
         transition: transform 0.2s, box-shadow 0.2s;
       }
       #atk-chatbox-btn:hover {
@@ -176,7 +176,7 @@ ${getUserStateContext()}
         box-shadow: 0 8px 40px rgba(0,0,0,0.18);
         display: flex;
         flex-direction: column;
-        z-index: 9999;
+        z-index: 1035;
         transform: scale(0.85) translateY(20px);
         opacity: 0;
         pointer-events: none;
