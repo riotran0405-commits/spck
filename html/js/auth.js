@@ -306,9 +306,6 @@
 
         authSlot.innerHTML = `
             <div class="d-flex align-items-center gap-2">
-                <a href="chat.html" class="btn btn-outline-dark btn-sm rounded-pill px-2 py-1 d-inline-flex align-items-center" title="Tin nhắn DM">
-                    <i class="bi bi-chat-dots"></i>
-                </a>
                 <a href="profile.html" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-1 d-inline-flex align-items-center gap-1" title="Hồ sơ của bạn">
                     <i class="bi bi-person-circle text-danger"></i>
                     <span class="atk-nav-username">${escapeHtml(user.name)}</span>
