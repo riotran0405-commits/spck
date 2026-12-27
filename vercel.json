@@ -4,6 +4,11 @@
       "source": "/",
       "destination": "/html/index.html",
       "permanent": false
+    },
+    {
+      "source": "/chat",
+      "destination": "/html/chat.html",
+      "permanent": false
     }
   ],
   "headers": [
