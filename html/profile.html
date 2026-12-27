@@ -228,7 +228,12 @@
                 const summary = window.ATKCart ? window.ATKCart.getSummary() : { itemCount: 0 };
                 document.getElementById('statCartCount').textContent = summary.itemCount;
                 if (window.ATKOrders) {
-                    document.getElementById('statOrderCount').textContent = ATKOrders.getOrders().length;
+                    const curUser = window.ATKAuth ? window.ATKAuth.getCurrentUser() : null;
+                    const curEmail = curUser ? String(curUser.email || '').trim().toLowerCase() : '';
+                    const myOrders = curEmail
+                        ? ATKOrders.getOrders().filter(o => String(o.email || '').trim().toLowerCase() === curEmail)
+                        : [];
+                    document.getElementById('statOrderCount').textContent = myOrders.length;
                 }
                 const wishlist = window.ATKWishlist ? window.ATKWishlist.getAll() : [];
                 const wlCountEl = document.getElementById('statWishlistCount');

@@ -303,6 +303,15 @@
                 </a>
             </div>
 
+            <div id="ordersLoginGate" class="atk-glass-card text-center py-5 d-none">
+                <i class="bi bi-shield-lock fs-1 d-block mb-3" style="color: var(--atk-red);"></i>
+                <h5 class="fw-bold text-white mb-2">Vui lòng đăng nhập để xem đơn hàng</h5>
+                <p class="small mb-4" style="color: var(--atk-muted);">Đơn hàng được gắn riêng theo từng tài khoản để bảo vệ thông tin mua hàng của bạn.</p>
+                <a href="login.html" class="atk-btn-primary px-4">
+                    <i class="bi bi-box-arrow-in-right"></i> Đăng Nhập Ngay
+                </a>
+            </div>
+
             <div id="ordersList"></div>
 
             <div id="ordersEmpty" class="atk-glass-card text-center py-5 d-none">
@@ -478,7 +487,24 @@
             }
 
             function renderPage() {
-                const allOrders = ATKOrders.getOrders();
+                const user = window.ATKAuth ? window.ATKAuth.getCurrentUser() : null;
+                const loginGateEl = document.getElementById('ordersLoginGate');
+                const listEl = document.getElementById('ordersList');
+                const emptyEl = document.getElementById('ordersEmpty');
+
+                if (!user) {
+                    renderFilters([]);
+                    listEl.innerHTML = '';
+                    emptyEl.classList.add('d-none');
+                    if (loginGateEl) loginGateEl.classList.remove('d-none');
+                    return;
+                }
+
+                if (loginGateEl) loginGateEl.classList.add('d-none');
+                const userEmail = String(user.email || '').trim().toLowerCase();
+                const allOrders = ATKOrders.getOrders().filter(o =>
+                    String(o.email || '').trim().toLowerCase() === userEmail
+                );
                 renderFilters(allOrders);
 
                 const term = searchQuery.trim().toLowerCase();
@@ -491,9 +517,6 @@
                         (o.items || []).some(it => (it.name || '').toLowerCase().includes(term));
                     return matchStatus && matchQuery;
                 });
-
-                const listEl = document.getElementById('ordersList');
-                const emptyEl = document.getElementById('ordersEmpty');
 
                 if (filtered.length === 0) {
                     listEl.innerHTML = '';
@@ -639,6 +662,12 @@
             document.getElementById('orderSearchInput').addEventListener('input', (e) => {
                 searchQuery = e.target.value;
                 renderPage();
+            });
+
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'atk_orders' || e.key === 'atk_current_user') {
+                    renderPage();
+                }
             });
 
             document.addEventListener('DOMContentLoaded', renderPage);
